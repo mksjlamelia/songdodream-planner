@@ -4809,10 +4809,11 @@ window.KKUM_HWPX_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\
       function insert() {
         var data = normalizeData(clone(Store.data));
         var now = new Date().toISOString();
+        var localAtInsert = clone(Store.data);
         return self.request("POST", "planner_docs", [{ id: DOC_ID, data: data, updated_at: now }])
           .then(function (rows) {
             if (!Array.isArray(rows) || !rows.length) throw new Error("저장 결과를 받지 못했습니다");
-            return self.finish(data, rows[0].updated_at || now, null);
+            return self.finish(data, rows[0].updated_at || now, localAtInsert);
           }, function (err) {
             // 같은 순간에 다른 사람이 먼저 만들었을 수 있다 → 다시 읽어 병합
             if (err && (err.status === 400 || err.status === 409) && attempt < self.retryMax) return step();
@@ -4834,6 +4835,10 @@ window.KKUM_HWPX_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\
           }
           var localAtPush = clone(Store.data);
           var merged = normalizeData(mergeData(self.base, localAtPush, remote));
+          if (sameJSON(merged, remote)) {
+            // 바뀐 것이 없으면 헛되이 쓰지 않는다 (다른 선생님의 충돌만 늘어남)
+            return self.finish(remote, stamp, localAtPush);
+          }
           var now = new Date().toISOString();
           return self.request("PATCH",
             "planner_docs?id=eq." + DOC_ID + "&updated_at=eq." + encodeURIComponent(stamp),
