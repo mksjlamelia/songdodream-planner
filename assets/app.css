@@ -402,23 +402,25 @@ h1, h2, h3, h4 { margin: 0; }
   .app { max-width: none; padding: 0; }
   .topbar, .tabs, .statusbar, .toast, .view-tools, .note-edit, .no-print { display: none !important; }
   .paper { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
-  .paper-head { margin-bottom: 6mm; }
+  .paper-head { margin-bottom: 3mm; }
+  .paper-head .pill-row { font-size: 7pt; }
   .paper-head h2 { font-size: 17pt; }
   .paper-head .sub { font-size: 9pt; }
   .sheet th, .sheet td, .cal th, .cal td { border-color: #555 !important; }
   .sheet th, .sheet td { font-size: 8pt; padding: 2mm 1.6mm; }
   .board li { font-size: 7.8pt; line-height: 1.35; }
   .board .grp { font-size: 7.8pt; }
-  .cal th { font-size: 8pt; }
-  .cal td { height: 28mm; }
-  .cal .ev { font-size: 6.6pt; line-height: 1.25; }
+  .cal th { font-size: 7.5pt; }
+  .cal td { height: 21mm; padding: 1.6mm 1.6mm; }
+  .cal .ev { font-size: 6.2pt; line-height: 1.2; margin: 0; }
+  .cal .dnum { font-size: 7pt; margin-bottom: 1mm; }
   .cal .dnum { font-size: 7.5pt; }
   .daily th, .daily td { font-size: 7.6pt; padding: 1.4mm 1.4mm; }
   .weekly th, .weekly td { font-size: 7.4pt; padding: 1.4mm; }
   .weekly td.cell .ev { font-size: 7.2pt; }
-  .note-box { break-inside: avoid; }
-  .note-box .content { font-size: 7.8pt; }
-  .note-box textarea { font-size: 7.8pt; }
+  .note-box { break-inside: avoid; margin-top: 3mm; }
+  .note-box .content { font-size: 7.6pt; }
+  .note-box textarea { font-size: 7.6pt; resize: none; min-height: 0; height: auto !important; }
   thead { display: table-header-group; }
   tr { break-inside: avoid; }
   .cal tr { break-inside: avoid; }
