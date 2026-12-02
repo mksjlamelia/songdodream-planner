@@ -16,8 +16,8 @@
   }
 
   function group(deptItems, ym) {
-    var ev = deptItems.filter(function (i) { return i.kind !== "doc"; });
-    var dc = deptItems.filter(function (i) { return i.kind === "doc"; });
+    var ev = K.sortByDate(deptItems.filter(function (i) { return i.kind !== "doc"; }));
+    var dc = K.sortByDate(deptItems.filter(function (i) { return i.kind === "doc"; }));
     var out = ""
       + '<span class="grp">●' + K.shortMonthLabel(ym) + " 행사 및 업무</span>";
     out += ev.length ? '<ul>' + ev.map(function (i) { return itemLine(i, ym); }).join("") + "</ul>"
@@ -89,9 +89,7 @@
       Object.keys(days).forEach(function (k) { (byDay[k] = byDay[k] || []).push(it); });
     });
     Object.keys(byDay).forEach(function (k) {
-      byDay[k].sort(function (a, b) {
-        return (a.time || "99") < (b.time || "99") ? -1 : (a.time || "99") > (b.time || "99") ? 1 : 0;
-      });
+      byDay[k] = K.sortByDate(byDay[k]);
     });
     var today = K.todayStr();
     var head = ["일", "월", "화", "수", "목", "금", "토"].map(function (d, i) {
@@ -165,9 +163,7 @@
       if (wd === 0) cls.push("sun");
       if (wd === 6) cls.push("sat");
       if (hol) cls.push("holiday");
-      var its = (byDay[key] || []).slice().sort(function (a, b) {
-        return (a.time || "99") < (b.time || "99") ? -1 : 1;
-      });
+      var its = K.sortByDate(byDay[key] || []);
       var evHtml = its.length
         ? its.map(function (it) {
           return '<span class="ev" data-edit="' + it.id + '">' + K.esc(dot(K.dispTitle(it)))
@@ -222,10 +218,9 @@
     var body = K.WEEK_ROWS.map(function (row) {
       var cells = days.map(function (d) {
         var key = K.ymd(d);
-        var its = plan.filter(function (it) {
+        var its = K.sortByDate(plan.filter(function (it) {
           return row.ids.indexOf(it.dept) >= 0 && K.markDays(it, valid)[key];
-        });
-        its.sort(function (a, b) { return (a.time || "99") < (b.time || "99") ? -1 : 1; });
+        }));
         return '<td class="cell">' + (its.length ? its.map(function (it) {
           return '<span class="ev" data-edit="' + it.id + '">' + K.esc(dot(K.dispTitle(it))) + "</span>";
         }).join("") : '<span class="none">-</span>') + "</td>";

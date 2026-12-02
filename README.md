@@ -25,7 +25,10 @@
 
 ## 한글 파일
 
-- 상단 **[한글(.hwpx) 다운로드]** : 지금 보고 있는 탭을 OWPML 표준 ZIP(`mimetype`, `version.xml`, `META-INF/*`, `Contents/content.hpf`, `Contents/header.xml`, `Contents/section0.xml`)으로 만들어 내려받습니다. 한글/한컴오피스에서 바로 열립니다.
+- 상단 **[한글(.hwpx) 다운로드]** : 지금 보고 있는 탭을 한글/한컴오피에서 바로 열리는 OWPML 표준 ZIP으로 만들어 내려받습니다.
+  - 들어가는 파일: `mimetype`, `version.xml`, `settings.xml`, `META-INF/container.xml`·`manifest.xml`·`container.rdf`, `Contents/content.hpf`·`header.xml`·`section0.xml`, `Preview/PrvText.txt`
+  - 용지: **달력형만 A4 가로**, 부서별 협의자료·일자표·주간 알림은 **A4 세로** (표 폭도 본문 폭에 맞춰 조정됩니다)
+  - 부서별 협의자료의 항목은 **날짜순(시작일 → 종료일 → 시간)** 으로 자동 정렬됩니다.
 - **[인쇄 / PDF]** : A4 가로에 맞춰 인쇄합니다. (브라우저 인쇄 대화상자에서 'PDF로 저장' 선택)
 
 ## 공용 DB(Supabase) 연결

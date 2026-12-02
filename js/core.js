@@ -154,6 +154,24 @@
     if (item.time) parts.push(item.time);
     return parts.filter(Boolean).join(" ");
   }
+  /** 날짜순 비교: 시작일 → 종료일 → 시간, 날짜 미정은 날짜 있는 항목 뒤로 */
+  function cmpItems(a, b) {
+    var au = (!a.start || a.undated) ? 1 : 0, bu = (!b.start || b.undated) ? 1 : 0;
+    if (au !== bu) return au - bu;
+    if (!au) {
+      if (a.start !== b.start) return a.start < b.start ? -1 : 1;
+      var ae = a.end || a.start, be = b.end || b.start;
+      if (ae !== be) return ae < be ? -1 : 1;
+    }
+    var at = a.time || "", bt = b.time || "";
+    if (at !== bt) {
+      if (!at) return 1;
+      if (!bt) return -1;
+      return at < bt ? -1 : 1;
+    }
+    return 0;
+  }
+  function sortByDate(list) { return (list || []).slice().sort(cmpItems); }
   /** 주(화~금 + 다음 주 월요일) 목록 — 원본 주간 업무 알림 양식과 같게 */
   function weeksOf(ym) {
     var y = +ym.slice(0, 4), m = +ym.slice(5, 7);
@@ -449,6 +467,7 @@
     daysInMonth: daysInMonth, weekday: weekday, spanDays: spanDays, markDays: markDays,
     datePrefix: datePrefix, shortSpan: shortSpan, dispTitle: dispTitle, calShort: calShort,
     esc: esc, bulletText: bulletText, weeksOf: weeksOf, uid: uid, clone: clone,
+    cmpItems: cmpItems, sortByDate: sortByDate,
     seedData: seedData, emptyData: emptyData,
     Store: Store, Cloud: Cloud, loadUI: loadUI, saveUI: saveUI
   };
