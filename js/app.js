@@ -93,6 +93,9 @@
     } else if (c.lastErrorCode === "NO_TABLE") {
       el.textContent = "공용 DB 표 없음 · 설정 확인";
       el.style.color = "#a1382a";
+    } else if (c.lastErrorCode === "NO_GRANT") {
+      el.textContent = "공용 DB 권한 없음 · 설정 확인";
+      el.style.color = "#a1382a";
     } else if (c.lastError) {
       el.textContent = "공용 DB 오류 · 설정 확인";
       el.style.color = "#a1382a";
@@ -327,6 +330,8 @@
       status = '<div class="status-line">지금은 이 브라우저에만 저장됩니다. 아래 <b>기본 공용 DB로 연결</b>을 누르면 다른 선생님과 자료를 함께 씁니다.</div>';
     } else if (c.lastErrorCode === "NO_TABLE") {
       status = '<div class="status-line err">연결은 되었지만 표(planner_docs)가 아직 없습니다. Supabase SQL Editor에서 아래 SQL을 한 번 실행해 주세요.</div>';
+    } else if (c.lastErrorCode === "NO_GRANT") {
+      status = '<div class="status-line err">표는 있는데 앱이 쓸 권한이 없습니다(permission denied). Supabase SQL Editor에서 아래 SQL의 <b>grant</b> 두 줄을 실행해 주세요.</div>';
     } else if (c.lastError) {
       status = '<div class="status-line err">연결됨 · 마지막 오류: ' + K.esc(c.lastError) + "</div>";
     } else {

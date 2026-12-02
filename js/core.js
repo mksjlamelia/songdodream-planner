@@ -340,6 +340,14 @@
   // 설정에서 '연결 해제'를 누른 브라우저는 기본 DB로 다시 붙지 않도록 기억한다.
   var CLOUD_OFF_KEY = "kkum-planner.cloud.off.v1";
 
+  /** 오류 문구로 원인을 구분한다: 표 없음 / 권한 없음 / 키 문제 */
+  function errorCode(msg) {
+    if (/PGRST205|Could not find the table/i.test(msg)) return "NO_TABLE";
+    if (/42501|permission denied/i.test(msg)) return "NO_GRANT";
+    if (/api key|JWT|401|403/i.test(msg)) return "AUTH";
+    return "";
+  }
+
   var Cloud = {
     DEFAULT: DEFAULT_CLOUD,
     config: null,
@@ -471,8 +479,7 @@
         .catch(function (err) {
           var msg = String(err && err.message ? err.message : err).slice(0, 300);
           self.lastError = msg;
-          self.lastErrorCode = /PGRST205|Could not find the table/i.test(msg) ? "NO_TABLE"
-            : (/api key|JWT|401|403/i.test(msg) ? "AUTH" : "");
+          self.lastErrorCode = errorCode(msg);
           Store.emit("cloud");
         })
         .then(function () { self.busy = false; });
@@ -495,8 +502,7 @@
       }).catch(function (err) {
         var msg = String(err && err.message ? err.message : err).slice(0, 300);
         self.lastError = msg;
-        self.lastErrorCode = /PGRST205|Could not find the table/i.test(msg) ? "NO_TABLE"
-          : (/api key|JWT|401|403/i.test(msg) ? "AUTH" : "");
+        self.lastErrorCode = errorCode(msg);
         Store.emit("cloud");
       });
     }

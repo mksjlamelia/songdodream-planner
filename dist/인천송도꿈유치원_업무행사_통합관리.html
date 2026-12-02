@@ -4452,6 +4452,14 @@ window.KKUM_HWPX_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\
   // 설정에서 '연결 해제'를 누른 브라우저는 기본 DB로 다시 붙지 않도록 기억한다.
   var CLOUD_OFF_KEY = "kkum-planner.cloud.off.v1";
 
+  /** 오류 문구로 원인을 구분한다: 표 없음 / 권한 없음 / 키 문제 */
+  function errorCode(msg) {
+    if (/PGRST205|Could not find the table/i.test(msg)) return "NO_TABLE";
+    if (/42501|permission denied/i.test(msg)) return "NO_GRANT";
+    if (/api key|JWT|401|403/i.test(msg)) return "AUTH";
+    return "";
+  }
+
   var Cloud = {
     DEFAULT: DEFAULT_CLOUD,
     config: null,
@@ -4583,8 +4591,7 @@ window.KKUM_HWPX_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\
         .catch(function (err) {
           var msg = String(err && err.message ? err.message : err).slice(0, 300);
           self.lastError = msg;
-          self.lastErrorCode = /PGRST205|Could not find the table/i.test(msg) ? "NO_TABLE"
-            : (/api key|JWT|401|403/i.test(msg) ? "AUTH" : "");
+          self.lastErrorCode = errorCode(msg);
           Store.emit("cloud");
         })
         .then(function () { self.busy = false; });
@@ -4607,8 +4614,7 @@ window.KKUM_HWPX_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\
       }).catch(function (err) {
         var msg = String(err && err.message ? err.message : err).slice(0, 300);
         self.lastError = msg;
-        self.lastErrorCode = /PGRST205|Could not find the table/i.test(msg) ? "NO_TABLE"
-          : (/api key|JWT|401|403/i.test(msg) ? "AUTH" : "");
+        self.lastErrorCode = errorCode(msg);
         Store.emit("cloud");
       });
     }
@@ -5662,6 +5668,9 @@ window.KKUM_HWPX_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\
     } else if (c.lastErrorCode === "NO_TABLE") {
       el.textContent = "공용 DB 표 없음 · 설정 확인";
       el.style.color = "#a1382a";
+    } else if (c.lastErrorCode === "NO_GRANT") {
+      el.textContent = "공용 DB 권한 없음 · 설정 확인";
+      el.style.color = "#a1382a";
     } else if (c.lastError) {
       el.textContent = "공용 DB 오류 · 설정 확인";
       el.style.color = "#a1382a";
@@ -5896,6 +5905,8 @@ window.KKUM_HWPX_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\
       status = '<div class="status-line">지금은 이 브라우저에만 저장됩니다. 아래 <b>기본 공용 DB로 연결</b>을 누르면 다른 선생님과 자료를 함께 씁니다.</div>';
     } else if (c.lastErrorCode === "NO_TABLE") {
       status = '<div class="status-line err">연결은 되었지만 표(planner_docs)가 아직 없습니다. Supabase SQL Editor에서 아래 SQL을 한 번 실행해 주세요.</div>';
+    } else if (c.lastErrorCode === "NO_GRANT") {
+      status = '<div class="status-line err">표는 있는데 앱이 쓸 권한이 없습니다(permission denied). Supabase SQL Editor에서 아래 SQL의 <b>grant</b> 두 줄을 실행해 주세요.</div>';
     } else if (c.lastError) {
       status = '<div class="status-line err">연결됨 · 마지막 오류: ' + K.esc(c.lastError) + "</div>";
     } else {
