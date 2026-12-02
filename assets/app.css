@@ -295,6 +295,7 @@ h1, h2, h3, h4 { margin: 0; }
   font-size: 13px; cursor: pointer; background: #fff; user-select: none;
 }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label.is-on,
 .seg label:has(input:checked) {
   background: var(--accent-soft); border-color: #8fb79b; color: var(--accent-dark); font-weight: 700;
 }
@@ -381,6 +382,9 @@ h1, h2, h3, h4 { margin: 0; }
   .cal td { height: 96px; }
 }
 @media (max-width: 720px) {
+  #viewRoot { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .paper table { min-width: 620px; }
+  .cal { min-width: 680px; }
   .brand-text h1 { font-size: 15px; }
   .btn { padding: 8px 11px; font-size: 12.5px; }
   .paper { padding: 14px; border-radius: 14px; }

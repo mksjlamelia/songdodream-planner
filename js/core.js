@@ -231,8 +231,10 @@
       d.items = d.items || [];
       d.meta = d.meta || {};
       d.months = (d.months && d.months.length) ? d.months.slice() : ["2026-12"];
+      var fallbackMonth = d.months[d.months.length - 1] || "2026-12";
       d.items.forEach(function (it) {
         if (!it.id) it.id = "i" + Math.random().toString(36).slice(2, 9);
+        if (!it.month) it.month = fallbackMonth;
         if (!it.kind) it.kind = "event";
         if (!it.period) it.period = "plan";
         if (it.cal === undefined) it.cal = it.kind !== "doc";

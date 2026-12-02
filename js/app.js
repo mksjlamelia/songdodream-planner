@@ -103,6 +103,7 @@
     back.className = "modal-backdrop";
     back.innerHTML = node;
     document.body.appendChild(back);
+    syncSeg(back);
     modalStack.push(back);
     back.addEventListener("mousedown", function (e) {
       if (e.target === back) closeModal();
@@ -114,6 +115,7 @@
   function closeModal() {
     var back = modalStack.pop();
     if (back) back.remove();
+    if (!modalStack.length) activeList = null;
     if (!modalStack.length) document.removeEventListener("keydown", escClose);
   }
 
@@ -213,14 +215,21 @@
     saveUI();
     closeModal();
     render();
+    refreshList();
     toast(item.period === "eval" ? "전월 평가에 저장했습니다" : "일정을 저장했습니다");
   }
 
   // ------------------------------------------------------------ 목록 편집
+  var activeList = null;
   function openList() {
     var listState = { period: "all", dept: "all", q: "" };
     openModal(listModal(listState));
     bindList(listState);
+    activeList = listState;
+  }
+  function refreshList() {
+    var box = $("#listRows");
+    if (box && activeList) box.innerHTML = listRows(activeList);
   }
 
   function listRows(listState) {
@@ -344,11 +353,7 @@
     if (t.dataset.del) {
       if (confirm("이 일정을 삭제할까요?")) {
         S.remove(t.dataset.del);
-        var box = $("#listRows");
-        if (box) {
-          var modal = t.closest(".modal");
-          modal.querySelector("#fPeriod") && bindListRefresh();
-        }
+        refreshList();
         render();
         toast("삭제했습니다");
       }
@@ -406,11 +411,6 @@
     if (act === "wsave") { saveWeeklyNote(); return; }
   });
 
-  function bindListRefresh() {
-    var p = $("#fPeriod"), d = $("#fDept"), q = $("#fQ");
-    if (p && d) bindList({ period: p.value, dept: d.value, q: q ? q.value : "" });
-  }
-
   document.addEventListener("change", function (e) {
     var el = e.target;
     if (el.id === "importFile" && el.files && el.files[0]) {
@@ -428,6 +428,14 @@
       fr.readAsText(el.files[0], "utf-8");
       return;
     }
+    if (el.type === "radio" && el.name === "kind") {
+      var form0 = el.closest("form");
+      if (form0) {
+        var calBox = form0.querySelector('[name=cal]');
+        if (calBox && el.value === "doc") calBox.checked = false;
+        if (calBox && el.value !== "doc" && !calBox.dataset.touched) calBox.checked = true;
+      }
+    }
     if (el.type === "checkbox" && el.name === "undated") {
       var form = el.closest("form");
       if (form) {
@@ -437,6 +445,18 @@
         });
       }
     }
+  });
+
+  // 선택 버튼 표시(구형 브라우저 대비)
+  function syncSeg(root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll(".seg label"), function (lab) {
+      var input = lab.querySelector("input");
+      if (input) lab.classList.toggle("is-on", input.checked);
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var lab = e.target.closest && e.target.closest(".seg label");
+    if (lab) setTimeout(function () { syncSeg(lab.closest("form") || document); }, 0);
   });
 
   // 메모 입력 자동 저장
@@ -493,8 +513,18 @@
   $("#openSettings").onclick = openSettings;
 
   S.on(function (reason) {
-    if (reason === "remote" || reason === "items" || reason === "saved") render();
-    if (reason === "cloud") renderStatus();
+    if (reason === "items") render();
+    if (reason === "remote") {
+      var ae = document.activeElement;
+      var typing = ae && (ae.tagName === "TEXTAREA" || ae.tagName === "INPUT");
+      if (!typing) render();
+    }
+    if (reason === "saved" || reason === "cloud") renderStatus();
+  });
+
+  // 폼에서 Enter를 눌러도 저장되도록
+  document.addEventListener("submit", function (e) {
+    if (e.target && e.target.id === "itemForm") { e.preventDefault(); saveForm(); }
   });
   K.Cloud.init();
   render();

@@ -8,6 +8,7 @@ window.KKUM_SEED = {
  "items": [
   {
    "id": "s001",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "plan",
@@ -23,6 +24,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s002",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "plan",
@@ -38,6 +40,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s003",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "plan",
@@ -53,6 +56,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s004",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "plan",
@@ -68,6 +72,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s005",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "plan",
@@ -83,6 +88,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s006",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "plan",
@@ -98,6 +104,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s007",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "plan",
@@ -113,6 +120,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s008",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "plan",
@@ -128,6 +136,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s009",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "plan",
@@ -143,6 +152,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s010",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "plan",
@@ -158,6 +168,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s011",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "plan",
@@ -173,6 +184,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s012",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "plan",
@@ -188,6 +200,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s013",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "plan",
@@ -203,6 +216,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s014",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "plan",
@@ -218,6 +232,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s015",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "plan",
@@ -233,6 +248,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s016",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "plan",
@@ -248,6 +264,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s017",
+   "month": "2026-12",
    "dept": "yeongu",
    "kind": "event",
    "period": "plan",
@@ -263,6 +280,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s018",
+   "month": "2026-12",
    "dept": "yeongu",
    "kind": "event",
    "period": "plan",
@@ -278,6 +296,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s019",
+   "month": "2026-12",
    "dept": "yeongu",
    "kind": "doc",
    "period": "plan",
@@ -289,10 +308,11 @@ window.KKUM_SEED = {
    "title": "<낭독과 필사 교실> 결과보고서 및 정산서 제출",
    "target": "",
    "owner": "이슬기",
-   "cal": true
+   "cal": false
   },
   {
    "id": "s020",
+   "month": "2026-12",
    "dept": "yeongu",
    "kind": "doc",
    "period": "plan",
@@ -304,10 +324,11 @@ window.KKUM_SEED = {
    "title": "<읽걷쓰 출판 지원> 운영 결과 보고서 제출",
    "target": "",
    "owner": "이슬기",
-   "cal": true
+   "cal": false
   },
   {
    "id": "s021",
+   "month": "2026-12",
    "dept": "yeongu",
    "kind": "doc",
    "period": "plan",
@@ -319,10 +340,11 @@ window.KKUM_SEED = {
    "title": "<읽걷쓰 출판 지원> 출판물 제출",
    "target": "",
    "owner": "이슬기",
-   "cal": true
+   "cal": false
   },
   {
    "id": "s022",
+   "month": "2026-12",
    "dept": "jeongbo",
    "kind": "event",
    "period": "plan",
@@ -338,6 +360,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s023",
+   "month": "2026-12",
    "dept": "jeongbo",
    "kind": "event",
    "period": "plan",
@@ -353,6 +376,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s024",
+   "month": "2026-12",
    "dept": "jeongbo",
    "kind": "event",
    "period": "plan",
@@ -368,6 +392,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s025",
+   "month": "2026-12",
    "dept": "jeongbo",
    "kind": "event",
    "period": "plan",
@@ -383,6 +408,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s026",
+   "month": "2026-12",
    "dept": "jeongbo",
    "kind": "event",
    "period": "plan",
@@ -398,6 +424,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s027",
+   "month": "2026-12",
    "dept": "jeongbo",
    "kind": "event",
    "period": "plan",
@@ -413,6 +440,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s028",
+   "month": "2026-12",
    "dept": "jeongbo",
    "kind": "event",
    "period": "plan",
@@ -428,6 +456,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s029",
+   "month": "2026-12",
    "dept": "jeongbo",
    "kind": "event",
    "period": "plan",
@@ -443,6 +472,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s030",
+   "month": "2026-12",
    "dept": "jeongbo",
    "kind": "doc",
    "period": "plan",
@@ -458,6 +488,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s031",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "event",
    "period": "plan",
@@ -473,6 +504,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s032",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "event",
    "period": "plan",
@@ -488,6 +520,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s033",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "event",
    "period": "plan",
@@ -503,6 +536,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s034",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "event",
    "period": "plan",
@@ -518,6 +552,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s035",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "event",
    "period": "plan",
@@ -533,6 +568,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s036",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "event",
    "period": "plan",
@@ -548,6 +584,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s037",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "doc",
    "period": "plan",
@@ -563,6 +600,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s038",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "doc",
    "period": "plan",
@@ -578,6 +616,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s039",
+   "month": "2026-12",
    "dept": "inseong",
    "kind": "event",
    "period": "plan",
@@ -593,6 +632,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s040",
+   "month": "2026-12",
    "dept": "inseong",
    "kind": "event",
    "period": "plan",
@@ -608,6 +648,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s041",
+   "month": "2026-12",
    "dept": "inseong",
    "kind": "event",
    "period": "plan",
@@ -623,6 +664,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s042",
+   "month": "2026-12",
    "dept": "teuksu",
    "kind": "event",
    "period": "plan",
@@ -638,6 +680,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s043",
+   "month": "2026-12",
    "dept": "teuksu",
    "kind": "event",
    "period": "plan",
@@ -653,6 +696,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s044",
+   "month": "2026-12",
    "dept": "teuksu",
    "kind": "event",
    "period": "plan",
@@ -668,6 +712,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s045",
+   "month": "2026-12",
    "dept": "teuksu",
    "kind": "event",
    "period": "plan",
@@ -683,6 +728,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s046",
+   "month": "2026-12",
    "dept": "g1",
    "kind": "event",
    "period": "plan",
@@ -698,6 +744,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s047",
+   "month": "2026-12",
    "dept": "g1",
    "kind": "event",
    "period": "plan",
@@ -713,6 +760,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s048",
+   "month": "2026-12",
    "dept": "g1",
    "kind": "event",
    "period": "plan",
@@ -728,6 +776,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s049",
+   "month": "2026-12",
    "dept": "g1",
    "kind": "event",
    "period": "plan",
@@ -743,6 +792,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s050",
+   "month": "2026-12",
    "dept": "g1",
    "kind": "event",
    "period": "plan",
@@ -758,6 +808,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s051",
+   "month": "2026-12",
    "dept": "g1",
    "kind": "event",
    "period": "plan",
@@ -773,6 +824,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s052",
+   "month": "2026-12",
    "dept": "g2",
    "kind": "event",
    "period": "plan",
@@ -788,6 +840,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s053",
+   "month": "2026-12",
    "dept": "g2",
    "kind": "event",
    "period": "plan",
@@ -803,6 +856,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s054",
+   "month": "2026-12",
    "dept": "g2",
    "kind": "event",
    "period": "plan",
@@ -818,6 +872,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s055",
+   "month": "2026-12",
    "dept": "g3",
    "kind": "event",
    "period": "plan",
@@ -833,6 +888,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s056",
+   "month": "2026-12",
    "dept": "g3",
    "kind": "event",
    "period": "plan",
@@ -848,6 +904,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s057",
+   "month": "2026-12",
    "dept": "g3",
    "kind": "event",
    "period": "plan",
@@ -863,6 +920,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s058",
+   "month": "2026-12",
    "dept": "g3",
    "kind": "event",
    "period": "plan",
@@ -878,6 +936,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s059",
+   "month": "2026-12",
    "dept": "g3",
    "kind": "event",
    "period": "plan",
@@ -893,6 +952,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s060",
+   "month": "2026-12",
    "dept": "g3",
    "kind": "event",
    "period": "plan",
@@ -908,6 +968,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s061",
+   "month": "2026-12",
    "dept": "g3",
    "kind": "event",
    "period": "plan",
@@ -923,6 +984,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s062",
+   "month": "2026-12",
    "dept": "g3",
    "kind": "event",
    "period": "plan",
@@ -938,6 +1000,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s063",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -953,6 +1016,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s064",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -968,6 +1032,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s065",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -983,6 +1048,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s066",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -998,6 +1064,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s067",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1013,6 +1080,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s068",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1028,6 +1096,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s069",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1043,6 +1112,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s070",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1058,6 +1128,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s071",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1073,6 +1144,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s072",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1088,6 +1160,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s073",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1103,6 +1176,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s074",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1118,6 +1192,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s075",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1133,6 +1208,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s076",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1148,6 +1224,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s077",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1163,6 +1240,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s078",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1178,6 +1256,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s079",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1193,6 +1272,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s080",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1208,6 +1288,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s081",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1223,6 +1304,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s082",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1238,6 +1320,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s083",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1253,6 +1336,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s084",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1268,6 +1352,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s085",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1283,6 +1368,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s086",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1298,6 +1384,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s087",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1313,6 +1400,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s088",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1328,6 +1416,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s089",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1343,6 +1432,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s090",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1358,6 +1448,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s091",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1373,6 +1464,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s092",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "plan",
@@ -1388,6 +1480,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s093",
+   "month": "2026-12",
    "dept": "geupsik",
    "kind": "event",
    "period": "plan",
@@ -1403,6 +1496,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s094",
+   "month": "2026-12",
    "dept": "geupsik",
    "kind": "event",
    "period": "plan",
@@ -1418,6 +1512,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s095",
+   "month": "2026-12",
    "dept": "geupsik",
    "kind": "event",
    "period": "plan",
@@ -1433,6 +1528,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s096",
+   "month": "2026-12",
    "dept": "geupsik",
    "kind": "event",
    "period": "plan",
@@ -1448,6 +1544,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s097",
+   "month": "2026-12",
    "dept": "geupsik",
    "kind": "doc",
    "period": "plan",
@@ -1463,6 +1560,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s098",
+   "month": "2026-12",
    "dept": "geupsik",
    "kind": "doc",
    "period": "plan",
@@ -1478,6 +1576,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s099",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "plan",
@@ -1493,6 +1592,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s100",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "plan",
@@ -1508,6 +1608,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s101",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "plan",
@@ -1523,6 +1624,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s102",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "plan",
@@ -1538,6 +1640,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s103",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "plan",
@@ -1553,6 +1656,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s104",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "plan",
@@ -1568,6 +1672,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s105",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "plan",
@@ -1583,6 +1688,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s106",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "plan",
@@ -1598,6 +1704,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s107",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "plan",
@@ -1613,6 +1720,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s108",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "plan",
@@ -1628,6 +1736,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s109",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "plan",
@@ -1643,6 +1752,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s110",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "doc",
    "period": "plan",
@@ -1658,6 +1768,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s111",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "doc",
    "period": "plan",
@@ -1673,6 +1784,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s112",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "doc",
    "period": "plan",
@@ -1688,6 +1800,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s113",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "doc",
    "period": "plan",
@@ -1703,6 +1816,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s114",
+   "month": "2026-12",
    "dept": "bogeon",
    "kind": "event",
    "period": "plan",
@@ -1718,6 +1832,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s115",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "plan",
@@ -1733,6 +1848,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s116",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "eval",
@@ -1748,6 +1864,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s117",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "eval",
@@ -1763,6 +1880,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s118",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "eval",
@@ -1778,6 +1896,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s119",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "eval",
@@ -1793,6 +1912,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s120",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "eval",
@@ -1808,6 +1928,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s121",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "eval",
@@ -1823,6 +1944,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s122",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "eval",
@@ -1838,6 +1960,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s123",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "eval",
@@ -1853,6 +1976,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s124",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "eval",
@@ -1868,6 +1992,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s125",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "eval",
@@ -1883,6 +2008,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s126",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "eval",
@@ -1898,6 +2024,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s127",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "eval",
@@ -1913,6 +2040,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s128",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "eval",
@@ -1928,6 +2056,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s129",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "eval",
@@ -1943,6 +2072,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s130",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "eval",
@@ -1958,6 +2088,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s131",
+   "month": "2026-12",
    "dept": "gyomu",
    "kind": "event",
    "period": "eval",
@@ -1973,6 +2104,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s132",
+   "month": "2026-12",
    "dept": "yeongu",
    "kind": "event",
    "period": "eval",
@@ -1988,6 +2120,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s133",
+   "month": "2026-12",
    "dept": "yeongu",
    "kind": "event",
    "period": "eval",
@@ -2003,6 +2136,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s134",
+   "month": "2026-12",
    "dept": "yeongu",
    "kind": "event",
    "period": "eval",
@@ -2018,6 +2152,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s135",
+   "month": "2026-12",
    "dept": "yeongu",
    "kind": "event",
    "period": "eval",
@@ -2033,6 +2168,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s136",
+   "month": "2026-12",
    "dept": "yeongu",
    "kind": "event",
    "period": "eval",
@@ -2048,6 +2184,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s137",
+   "month": "2026-12",
    "dept": "yeongu",
    "kind": "event",
    "period": "eval",
@@ -2063,6 +2200,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s138",
+   "month": "2026-12",
    "dept": "yeongu",
    "kind": "event",
    "period": "eval",
@@ -2078,6 +2216,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s139",
+   "month": "2026-12",
    "dept": "yeongu",
    "kind": "doc",
    "period": "eval",
@@ -2093,6 +2232,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s140",
+   "month": "2026-12",
    "dept": "yeongu",
    "kind": "doc",
    "period": "eval",
@@ -2108,6 +2248,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s141",
+   "month": "2026-12",
    "dept": "yeongu",
    "kind": "doc",
    "period": "eval",
@@ -2123,6 +2264,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s142",
+   "month": "2026-12",
    "dept": "jeongbo",
    "kind": "event",
    "period": "eval",
@@ -2138,6 +2280,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s143",
+   "month": "2026-12",
    "dept": "jeongbo",
    "kind": "event",
    "period": "eval",
@@ -2153,6 +2296,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s144",
+   "month": "2026-12",
    "dept": "jeongbo",
    "kind": "event",
    "period": "eval",
@@ -2168,6 +2312,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s145",
+   "month": "2026-12",
    "dept": "jeongbo",
    "kind": "event",
    "period": "eval",
@@ -2183,6 +2328,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s146",
+   "month": "2026-12",
    "dept": "jeongbo",
    "kind": "event",
    "period": "eval",
@@ -2198,6 +2344,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s147",
+   "month": "2026-12",
    "dept": "jeongbo",
    "kind": "event",
    "period": "eval",
@@ -2213,6 +2360,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s148",
+   "month": "2026-12",
    "dept": "jeongbo",
    "kind": "event",
    "period": "eval",
@@ -2228,6 +2376,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s149",
+   "month": "2026-12",
    "dept": "jeongbo",
    "kind": "event",
    "period": "eval",
@@ -2243,6 +2392,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s150",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "event",
    "period": "eval",
@@ -2258,6 +2408,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s151",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "event",
    "period": "eval",
@@ -2273,6 +2424,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s152",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "event",
    "period": "eval",
@@ -2288,6 +2440,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s153",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "event",
    "period": "eval",
@@ -2303,6 +2456,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s154",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "event",
    "period": "eval",
@@ -2318,6 +2472,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s155",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "event",
    "period": "eval",
@@ -2333,6 +2488,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s156",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "event",
    "period": "eval",
@@ -2348,6 +2504,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s157",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "event",
    "period": "eval",
@@ -2363,6 +2520,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s158",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "event",
    "period": "eval",
@@ -2378,6 +2536,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s159",
+   "month": "2026-12",
    "dept": "anjeon",
    "kind": "doc",
    "period": "eval",
@@ -2393,6 +2552,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s160",
+   "month": "2026-12",
    "dept": "inseong",
    "kind": "event",
    "period": "eval",
@@ -2408,6 +2568,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s161",
+   "month": "2026-12",
    "dept": "inseong",
    "kind": "event",
    "period": "eval",
@@ -2423,6 +2584,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s162",
+   "month": "2026-12",
    "dept": "inseong",
    "kind": "event",
    "period": "eval",
@@ -2438,6 +2600,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s163",
+   "month": "2026-12",
    "dept": "inseong",
    "kind": "event",
    "period": "eval",
@@ -2453,6 +2616,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s164",
+   "month": "2026-12",
    "dept": "inseong",
    "kind": "doc",
    "period": "eval",
@@ -2468,6 +2632,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s165",
+   "month": "2026-12",
    "dept": "teuksu",
    "kind": "event",
    "period": "eval",
@@ -2483,6 +2648,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s166",
+   "month": "2026-12",
    "dept": "teuksu",
    "kind": "event",
    "period": "eval",
@@ -2498,6 +2664,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s167",
+   "month": "2026-12",
    "dept": "teuksu",
    "kind": "doc",
    "period": "eval",
@@ -2513,6 +2680,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s168",
+   "month": "2026-12",
    "dept": "teuksu",
    "kind": "doc",
    "period": "eval",
@@ -2528,6 +2696,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s169",
+   "month": "2026-12",
    "dept": "teuksu",
    "kind": "doc",
    "period": "eval",
@@ -2543,6 +2712,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s170",
+   "month": "2026-12",
    "dept": "g1",
    "kind": "event",
    "period": "eval",
@@ -2558,6 +2728,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s171",
+   "month": "2026-12",
    "dept": "g1",
    "kind": "event",
    "period": "eval",
@@ -2573,6 +2744,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s172",
+   "month": "2026-12",
    "dept": "g1",
    "kind": "event",
    "period": "eval",
@@ -2588,6 +2760,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s173",
+   "month": "2026-12",
    "dept": "g2",
    "kind": "event",
    "period": "eval",
@@ -2603,6 +2776,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s174",
+   "month": "2026-12",
    "dept": "g2",
    "kind": "event",
    "period": "eval",
@@ -2618,6 +2792,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s175",
+   "month": "2026-12",
    "dept": "g2",
    "kind": "event",
    "period": "eval",
@@ -2633,6 +2808,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s176",
+   "month": "2026-12",
    "dept": "g2",
    "kind": "event",
    "period": "eval",
@@ -2648,6 +2824,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s177",
+   "month": "2026-12",
    "dept": "g2",
    "kind": "event",
    "period": "eval",
@@ -2663,6 +2840,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s178",
+   "month": "2026-12",
    "dept": "g2",
    "kind": "event",
    "period": "eval",
@@ -2678,6 +2856,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s179",
+   "month": "2026-12",
    "dept": "g3",
    "kind": "event",
    "period": "eval",
@@ -2693,6 +2872,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s180",
+   "month": "2026-12",
    "dept": "g3",
    "kind": "event",
    "period": "eval",
@@ -2708,6 +2888,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s181",
+   "month": "2026-12",
    "dept": "g3",
    "kind": "event",
    "period": "eval",
@@ -2723,6 +2904,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s182",
+   "month": "2026-12",
    "dept": "g3",
    "kind": "event",
    "period": "eval",
@@ -2738,6 +2920,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s183",
+   "month": "2026-12",
    "dept": "g3",
    "kind": "event",
    "period": "eval",
@@ -2753,6 +2936,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s184",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "eval",
@@ -2768,6 +2952,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s185",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "eval",
@@ -2783,6 +2968,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s186",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "eval",
@@ -2798,6 +2984,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s187",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "eval",
@@ -2813,6 +3000,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s188",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "eval",
@@ -2828,6 +3016,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s189",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "eval",
@@ -2843,6 +3032,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s190",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "eval",
@@ -2858,6 +3048,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s191",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "eval",
@@ -2873,6 +3064,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s192",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "eval",
@@ -2888,6 +3080,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s193",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "eval",
@@ -2903,6 +3096,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s194",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "eval",
@@ -2918,6 +3112,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s195",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "eval",
@@ -2933,6 +3128,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s196",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "eval",
@@ -2948,6 +3144,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s197",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "eval",
@@ -2963,6 +3160,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s198",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "eval",
@@ -2978,6 +3176,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s199",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "eval",
@@ -2993,6 +3192,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s200",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "event",
    "period": "eval",
@@ -3008,6 +3208,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s201",
+   "month": "2026-12",
    "dept": "bang",
    "kind": "doc",
    "period": "eval",
@@ -3023,6 +3224,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s202",
+   "month": "2026-12",
    "dept": "geupsik",
    "kind": "event",
    "period": "eval",
@@ -3038,6 +3240,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s203",
+   "month": "2026-12",
    "dept": "geupsik",
    "kind": "event",
    "period": "eval",
@@ -3053,6 +3256,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s204",
+   "month": "2026-12",
    "dept": "geupsik",
    "kind": "event",
    "period": "eval",
@@ -3068,6 +3272,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s205",
+   "month": "2026-12",
    "dept": "geupsik",
    "kind": "event",
    "period": "eval",
@@ -3083,6 +3288,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s206",
+   "month": "2026-12",
    "dept": "geupsik",
    "kind": "event",
    "period": "eval",
@@ -3098,6 +3304,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s207",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "eval",
@@ -3113,6 +3320,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s208",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "eval",
@@ -3128,6 +3336,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s209",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "eval",
@@ -3143,6 +3352,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s210",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "eval",
@@ -3158,6 +3368,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s211",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "eval",
@@ -3173,6 +3384,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s212",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "eval",
@@ -3188,6 +3400,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s213",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "eval",
@@ -3203,6 +3416,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s214",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "eval",
@@ -3218,6 +3432,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s215",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "eval",
@@ -3233,6 +3448,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s216",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "event",
    "period": "eval",
@@ -3248,6 +3464,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s217",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "doc",
    "period": "eval",
@@ -3263,6 +3480,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s218",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "doc",
    "period": "eval",
@@ -3278,6 +3496,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s219",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "doc",
    "period": "eval",
@@ -3293,6 +3512,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s220",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "doc",
    "period": "eval",
@@ -3308,6 +3528,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s221",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "doc",
    "period": "eval",
@@ -3323,6 +3544,7 @@ window.KKUM_SEED = {
   },
   {
    "id": "s222",
+   "month": "2026-12",
    "dept": "haengjeong",
    "kind": "doc",
    "period": "eval",

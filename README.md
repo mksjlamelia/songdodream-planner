@@ -73,6 +73,24 @@ js/hwpx-header.js     HWPX 서식 정의(글꼴·문단·테두리)
 js/seed.js            2026년 12월 초기 자료
 ```
 
+## 배포
+
+```bash
+# 1) 빈 공개 저장소를 만든 뒤 (GitHub 웹에서 만들거나, 권한이 있으면 아래 명령)
+gh repo create songdo-kkum-planner --public --source=. --remote=origin --push
+
+# 2) GitHub Pages 켜기 (main 브랜치 루트)
+gh api -X POST repos/mksjlamelia/songdo-kkum-planner/pages \
+  -f 'source[branch]=main' -f 'source[path]=/'
+```
+
+주소는 `https://mksjlamelia.github.io/songdo-kkum-planner/` 입니다.
+
+## 배포 없이 쓰기 (한 파일 버전)
+
+`dist/인천송도꿈유치원_업무행사_통합관리.html` 은 CSS·JS·자료를 모두 한 파일에 담은 버전입니다.
+PC에서 더블클릭하면 인터넷 없이도 열립니다. (브라우저 저장 기능은 서버 주소로 열 때 가장 안정적입니다.)
+
 ## 갱신 방법
 
 파일을 고친 뒤 `main` 브랜치에 push하면 GitHub Pages가 1분 안에 반영합니다.
