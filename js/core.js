@@ -154,26 +154,26 @@
     if (item.time) parts.push(item.time);
     return parts.filter(Boolean).join(" ");
   }
-  /** 주(월~금 + 다음 주 월요일) 목록 */
+  /** 주(화~금 + 다음 주 월요일) 목록 — 원본 주간 업무 알림 양식과 같게 */
   function weeksOf(ym) {
     var y = +ym.slice(0, 4), m = +ym.slice(5, 7);
-    var first = new Date(y, m - 1, 1);
     var last = new Date(y, m, 0);
-    var monday = new Date(first.getTime());
-    monday.setDate(first.getDate() - ((first.getDay() + 6) % 7));
+    var start = new Date(y, m - 1, 1);
     var out = [], idx = 1;
-    while (monday <= last) {
+    while (start <= last) {
+      // 주의 끝: 시작일 이후 첫 월요일 (시작일이 월요일이면 7일 뒤)
+      var end = new Date(start.getTime());
+      end.setDate(end.getDate() + ((8 - end.getDay()) % 7 || 7));
       var days = [];
-      for (var k = 0; k < 5; k++) {
-        var d = new Date(monday.getTime());
-        d.setDate(monday.getDate() + k);
-        if (d.getMonth() + 1 === m) days.push(d);
+      for (var d = new Date(start.getTime()); d <= end; d.setDate(d.getDate() + 1)) {
+        var wd = d.getDay();
+        if (d.getTime() === end.getTime() || (wd >= 2 && wd <= 5)) {
+          days.push(new Date(d.getTime()));
+        }
       }
-      var nxt = new Date(monday.getTime());
-      nxt.setDate(monday.getDate() + 7);
-      days.push(nxt);
-      out.push({ idx: idx, start: monday, end: nxt, days: days });
-      monday = nxt;
+      out.push({ idx: idx, start: new Date(start.getTime()), end: new Date(end.getTime()), days: days });
+      start = new Date(end.getTime());
+      start.setDate(start.getDate() + 1);
       idx++;
     }
     return out;
