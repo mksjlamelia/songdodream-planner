@@ -353,7 +353,7 @@
 
   // ------------------------------------------------------------ 이벤트
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-act],[data-edit],[data-del],[data-tab],[data-week]");
+    var t = e.target.closest("[data-act],[data-edit],[data-del],[data-tab],[data-week],[data-pick],[data-newmonth]");
     if (!t) return;
 
     if (t.dataset.tab) {
