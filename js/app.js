@@ -297,6 +297,21 @@
     if (q) q.oninput = function () { listState.q = q.value; refresh(); };
   }
 
+  // ------------------------------------------------------------ 월 선택
+  function openMonthPicker() {
+    var months = S.data.months.slice().sort().reverse();
+    var next = K.nextYm(months[0] || state.month);
+    var rows = months.map(function (m) {
+      return '<button class="month-item' + (m === state.month ? " is-active" : "") + '" data-pick="' + m + '">'
+        + K.monthLabel(m) + '<span class="n">' + S.itemsFor(m).length + "건</span></button>";
+    }).join("");
+    openModal('<div class="modal" role="dialog" aria-modal="true" aria-label="월 선택" style="width:min(420px,100%)">'
+      + '<div class="modal-head"><h3>월 선택</h3><button class="icon-btn x" data-act="close" aria-label="닫기">×</button></div>'
+      + '<div class="modal-body"><div class="month-list">' + rows + "</div>"
+      + '<div style="margin-top:12px"><button class="btn btn-primary btn-sm" data-newmonth="' + next + '">＋ '
+      + K.monthLabel(next) + " 추가하기</button></div></div></div>");
+  }
+
   // ------------------------------------------------------------ 설정
   function openSettings() {
     var c = K.Cloud;
@@ -343,6 +358,15 @@
 
     if (t.dataset.tab) {
       state.tab = t.dataset.tab; saveUI(); render();
+      return;
+    }
+    if (t.dataset.pick) {
+      state.month = t.dataset.pick; S.month(state.month); saveUI(); closeModal(); render();
+      return;
+    }
+    if (t.dataset.newmonth) {
+      state.month = t.dataset.newmonth; S.month(state.month); saveUI(); closeModal(); render();
+      toast(K.monthLabel(state.month) + "을(를) 추가했습니다");
       return;
     }
     if (t.dataset.week) {
@@ -503,6 +527,10 @@
   }
 
   // ------------------------------------------------------------ 시작
+  $("#monthPick").onclick = openMonthPicker;
+  $("#monthPick").onkeydown = function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openMonthPicker(); }
+  };
   $("#prevMonth").onclick = function () {
     state.month = K.prevYm(state.month);
     S.month(state.month); saveUI(); render();
