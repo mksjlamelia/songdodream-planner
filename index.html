@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>인천송도꿈유치원 업무·행사 통합관리</title>
+<meta name="description" content="한 번 입력하면 부서별 협의자료·월중 달력·일자표·주간 업무 알림이 자동으로 만들어지고, 한글(.hwpx) 파일로 내려받을 수 있습니다." />
+<link rel="stylesheet" href="assets/app.css" />
+<script>
+  window.addEventListener("error", function (e) {
+    var el = document.getElementById("bootError");
+    if (!el) return;
+    el.hidden = false;
+    el.textContent = "화면을 불러오는 중 문제가 생겼습니다: " + (e.message || e.error || "알 수 없는 오류")
+      + " — 새로 고침해도 계속되면 이 문구를 알려 주세요.";
+  });
+</script>
+</head>
+<body>
+<div id="bootError" hidden style="margin:12px;padding:12px 16px;border-radius:12px;background:#fdf1ee;border:1px solid #e8c2b6;color:#8c2c1f;font-size:13px"></div>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">🏫</div>
+      <div class="brand-text">
+        <h1>인천송도꿈유치원</h1>
+        <p>업무·행사 통합관리</p>
+      </div>
+    </div>
+
+    <div class="month-nav" id="monthNav">
+      <button class="icon-btn" id="prevMonth" title="이전 달" aria-label="이전 달">‹</button>
+      <div class="month-label">
+        <strong id="monthLabel">2026년 12월</strong>
+        <span id="monthCount">일정 0건</span>
+      </div>
+      <button class="icon-btn" id="nextMonth" title="다음 달" aria-label="다음 달">›</button>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn btn-primary" id="addItem">＋ 일정 입력</button>
+      <button class="btn" id="openList">목록 편집</button>
+      <button class="btn btn-ghost" id="openSettings" title="설정">⚙ 설정</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="양식 선택">
+    <button class="tab is-active" data-tab="dept" role="tab">부서별 협의자료</button>
+    <button class="tab" data-tab="calendar" role="tab">월중 행사 계획 (달력)</button>
+    <button class="tab" data-tab="daily" role="tab">월중 행사 계획 (일자표)</button>
+    <button class="tab" data-tab="weekly" role="tab">주간 업무 알림</button>
+    <div class="tab-spacer"></div>
+    <div class="view-tools" id="viewTools"></div>
+  </nav>
+
+  <main class="view-root" id="viewRoot" aria-live="polite"></main>
+
+  <footer class="statusbar">
+    <span id="storageStatus">이 브라우저에 자동 저장됩니다</span>
+    <span class="dot">·</span>
+    <span id="syncStatus">공용 DB 연결 안 됨</span>
+    <span class="grow"></span>
+    <span class="hint">화면을 눌러 바로 수정하거나, 상단 <b>일정 입력</b>으로 추가하세요.</span>
+  </footer>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="js/seed.js"></script>
+<script src="js/hwpx-header.js"></script>
+<script src="js/core.js"></script>
+<script src="js/views.js"></script>
+<script src="js/hwpx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

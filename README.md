@@ -1,0 +1,78 @@
+# 인천송도꿈유치원 업무·행사 통합관리
+
+한 번 입력하면 **네 가지 양식**이 자동으로 만들어지고, 각 양식을 **한글(.hwpx)** 파일로 내려받아 한컴오피스에서 바로 편집할 수 있는 웹앱입니다. 로그인 없이 링크만 열면 됩니다.
+
+- 주소: https://mksjlamelia.github.io/songdo-kkum-planner/
+- 저장: 기본은 브라우저(localStorage) 자동 저장 + JSON 백업/복원
+- 공유: 설정(⚙)에서 Supabase 주소·anon 키를 넣으면 여러 선생님이 같은 자료를 함께 사용
+
+## 네 가지 양식
+
+| 탭 | 내용 |
+| --- | --- |
+| 부서별 협의자료 | 부서/학년/실별 **전월 평가 · 당월 계획**(행사 및 업무 + 공문), 하단 관리자 전달사항 |
+| 월중 행사 계획 (달력) | 일~토 7열 달력에 일정 자동 배치, 하단 비고 |
+| 월중 행사 계획 (일자표) | 일 · 요일 · 국가행사 · 주요 행사 · 대상 · 담당자 표, 하단 비고 |
+| 주간 업무 알림 | 주차 선택(1주~5주) 후 날짜(월~금+다음 주 월) × 부서/학년/실 표, 하단 전달사항 |
+
+## 입력 항목
+
+기준 월, 부서/학년/실(14종), 항목 유형(행사 및 업무·공문·전달사항), 회기 구분(당월 계획·전월 평가), 날짜(기간/날짜 미정), 시간, 장소, 제목, 대상, 담당자, **월중 행사표에 표시** 체크.
+
+- 달력·일자표·주간표에는 `월중 행사표에 표시`를 체크한 **당월 계획** 일정만 나옵니다. (공문은 체크를 풀어 두면 협의자료에만 표시)
+- 3일 이하 기간 일정은 매일, 그보다 긴 일정은 시작일·종료일에 표시됩니다.
+- 표의 일정을 누르면 바로 수정, 상단 **목록 편집**에서 검색·삭제할 수 있습니다.
+
+## 한글 파일
+
+- 상단 **[한글(.hwpx) 다운로드]** : 지금 보고 있는 탭을 OWPML 표준 ZIP(`mimetype`, `version.xml`, `META-INF/*`, `Contents/content.hpf`, `Contents/header.xml`, `Contents/section0.xml`)으로 만들어 내려받습니다. 한글/한컴오피스에서 바로 열립니다.
+- **[인쇄 / PDF]** : A4 가로에 맞춰 인쇄합니다. (브라우저 인쇄 대화상자에서 'PDF로 저장' 선택)
+
+## 공용 DB(Supabase) 연결
+
+1. https://supabase.com 에서 새 프로젝트를 만듭니다.
+2. SQL Editor에서 아래를 실행합니다.
+
+```sql
+create table if not exists planner_docs (
+  id text primary key,
+  data jsonb not null,
+  updated_at timestamptz default now()
+);
+alter table planner_docs enable row level security;
+create policy "planner read"   on planner_docs for select using (true);
+create policy "planner write"  on planner_docs for insert with check (true);
+create policy "planner update" on planner_docs for update using (true);
+```
+
+3. Project Settings → API에서 **Project URL**과 **anon public key**를 복사해 앱의 ⚙ 설정에 넣고 **연결하기**를 누릅니다.
+4. 이후에는 12초마다 자동으로 맞춰집니다. 주소를 미리 넣어 배포하려면 `?supabaseUrl=...&supabaseAnonKey=...` 를 붙여 접속하면 그 설정이 브라우저에 저장됩니다.
+
+> 주의: anon 키를 아는 사람은 누구나 이 자료를 읽고 고칠 수 있습니다. 주소를 아는 사람만 접근하도록 쓰거나, 필요하면 Supabase Auth·RLS 정책을 추가하세요.
+
+## 처음 들어 있는 자료
+
+2026년 12월 자료를 원본에서 옮겨 넣었습니다.
+
+- `2026학년도 11월 교육과정위원회 협의 및 12월 행사 계획` PDF(1~5쪽)
+- 월중 행사 계획 달력 사진(IMG_1084), 12월 1주 업무 알림 사진(IMG_1111)
+
+일부 손글씨로 적힌 출장(복무) 항목은 판독이 어려워 넣지 않았습니다. 필요하면 **일정 입력**으로 추가하세요.
+
+**예시 자료로 되돌리기**는 ⚙ 설정 안에 있습니다.
+
+## 파일 구성
+
+```
+index.html            화면 뼈대
+assets/app.css        디자인·인쇄 스타일
+js/core.js            상수·날짜 도구·저장소(localStorage, Supabase 동기화)
+js/views.js           네 가지 양식 렌더링
+js/hwpx.js            한글(.hwpx) 생성 (ZIP 직접 작성)
+js/hwpx-header.js     HWPX 서식 정의(글꼴·문단·테두리)
+js/seed.js            2026년 12월 초기 자료
+```
+
+## 갱신 방법
+
+파일을 고친 뒤 `main` 브랜치에 push하면 GitHub Pages가 1분 안에 반영합니다.
