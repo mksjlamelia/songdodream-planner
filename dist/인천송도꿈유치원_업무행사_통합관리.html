@@ -4328,6 +4328,117 @@ window.KKUM_HWPX_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\
     return s;
   }
 
+  /** 자료 구조 정리 (불러온 자료·병합 결과에 공통으로 적용) */
+  function normalizeData(d) {
+    d = d || emptyData();
+    d.version = d.version || 1;
+    d.school = d.school || "인천송도꿈유치원";
+    d.items = d.items || [];
+    d.meta = d.meta || {};
+    d.months = (d.months && d.months.length) ? d.months.slice() : ["2026-12"];
+    var fallbackMonth = d.months[d.months.length - 1] || "2026-12";
+    d.items.forEach(function (it) {
+      if (!it.id) it.id = "i" + Math.random().toString(36).slice(2, 9);
+      if (!it.month) it.month = fallbackMonth;
+      if (!it.kind) it.kind = "event";
+      if (!it.period) it.period = "plan";
+      if (it.cal === undefined) it.cal = it.kind !== "doc";
+    });
+    d.months.sort();
+    return d;
+  }
+
+  // ------------------------------------------------------------ 항목별 3-way 병합
+  // base(마지막으로 서버와 맞춘 상태) → local(이 브라우저) 에서 바뀐 것만 remote(서버 최신)에 얹는다.
+  // 서로 다른 항목은 모두 살아남고, 같은 항목을 동시에 고친 경우에만 나중 저장(local)이 이긴다.
+  function canon(v) {
+    if (v === undefined) return "u";
+    if (v === null || typeof v !== "object") return JSON.stringify(v);
+    if (Array.isArray(v)) return "[" + v.map(canon).join(",") + "]";
+    return "{" + Object.keys(v).sort().map(function (k) {
+      return JSON.stringify(k) + ":" + canon(v[k]);
+    }).join(",") + "}";
+  }
+  function sameJSON(a, b) { return canon(a) === canon(b); }
+  function isObj(v) { return !!(v && typeof v === "object" && !Array.isArray(v)); }
+  function hasIds(list) {
+    return Array.isArray(list) && list.length > 0 && list.every(function (x) {
+      return isObj(x) && typeof x.id === "string" && x.id;
+    });
+  }
+  /** id가 있는 목록(일정 항목) */
+  function mergeListById(base, local, remote) {
+    var b = {}, l = {}, r = {}, order = [], out = [], seen = {};
+    (base || []).forEach(function (x) { if (x && x.id) b[x.id] = x; });
+    (local || []).forEach(function (x) { if (x && x.id) l[x.id] = x; });
+    (remote || []).forEach(function (x) {
+      if (x && x.id) { r[x.id] = x; if (!seen[x.id]) { seen[x.id] = 1; order.push(x.id); } }
+    });
+    (local || []).forEach(function (x) {
+      if (x && x.id && !r[x.id] && order.indexOf(x.id) < 0) order.push(x.id);
+    });
+    order.forEach(function (id) {
+      var bv = b[id], lv = l[id], rv = r[id];
+      if (lv === undefined) {
+        if (bv !== undefined) return;            // 이 브라우저에서 삭제 → 서버에서도 삭제
+        if (rv !== undefined) out.push(clone(rv)); // 이 브라우저가 모르던 항목 → 그대로 유지
+        return;
+      }
+      if (bv !== undefined && sameJSON(lv, bv)) {
+        if (rv !== undefined) out.push(clone(rv)); // 이 브라우저는 안 건드림 → 서버 값 유지
+        return;
+      }
+      out.push(rv === undefined ? clone(lv) : mergeValue(bv, lv, rv));
+    });
+    return out;
+  }
+  /** 단순 값 목록(월 목록·전달사항 줄 등) */
+  function mergeListOfValues(base, local, remote) {
+    var b = {}, l = {}, out = [], seen = {};
+    (base || []).forEach(function (v) { b[canon(v)] = 1; });
+    (local || []).forEach(function (v) { l[canon(v)] = 1; });
+    (remote || []).forEach(function (v) {
+      var k = canon(v);
+      if (seen[k]) return;
+      if (l[k] || !b[k]) { seen[k] = 1; out.push(clone(v)); }
+    });
+    (local || []).forEach(function (v) {
+      var k = canon(v);
+      if (seen[k] || b[k]) return;
+      seen[k] = 1; out.push(clone(v));
+    });
+    return out;
+  }
+  function mergeObject(base, local, remote) {
+    var out = {}, keys = {}, b = base || {}, l = local || {}, r = remote || {};
+    [b, l, r].forEach(function (o) {
+      Object.keys(o).forEach(function (k) { keys[k] = 1; });
+    });
+    Object.keys(keys).forEach(function (k) {
+      var v = mergeValue(b[k], l[k], r[k]);
+      if (v !== undefined) out[k] = v;
+    });
+    return out;
+  }
+  function mergeValue(base, local, remote) {
+    if (local === undefined && remote === undefined) return undefined;
+    if (sameJSON(local, remote)) return clone(local);
+    if (sameJSON(local, base)) return clone(remote);   // 이 브라우저는 안 건드림 → 서버 값
+    if (local === undefined) return undefined;          // 이 브라우저에서 삭제
+    if (base === undefined) return clone(local);        // 이 브라우저에서 새로 추가
+    if (Array.isArray(local) || Array.isArray(remote) || Array.isArray(base)) {
+      if (hasIds(base) || hasIds(local) || hasIds(remote)) return mergeListById(base, local, remote);
+      return mergeListOfValues(base, local, remote);
+    }
+    if (isObj(local) && isObj(remote)) return mergeObject(base, local, remote);
+    return clone(local);                                // 같은 값 동시 수정 → 나중 저장이 이김
+  }
+  function mergeData(base, local, remote) {
+    var out = mergeValue(base || emptyData(), local || emptyData(), remote || emptyData());
+    if (!isObj(out) || !Array.isArray(out.items)) out = local ? clone(local) : emptyData();
+    return out;
+  }
+
   var Store = {
     data: seedData(),
     listeners: [],
@@ -4356,21 +4467,7 @@ window.KKUM_HWPX_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\
       this.saveNow();
       return true;
     },
-    normalize: function () {
-      var d = this.data;
-      d.items = d.items || [];
-      d.meta = d.meta || {};
-      d.months = (d.months && d.months.length) ? d.months.slice() : ["2026-12"];
-      var fallbackMonth = d.months[d.months.length - 1] || "2026-12";
-      d.items.forEach(function (it) {
-        if (!it.id) it.id = "i" + Math.random().toString(36).slice(2, 9);
-        if (!it.month) it.month = fallbackMonth;
-        if (!it.kind) it.kind = "event";
-        if (!it.period) it.period = "plan";
-        if (it.cal === undefined) it.cal = it.kind !== "doc";
-      });
-      d.months.sort();
-    },
+    normalize: function () { normalizeData(this.data); },
     month: function (ym) {
       var d = this.data;
       if (d.months.indexOf(ym) < 0) d.months.push(ym);
@@ -4460,16 +4557,25 @@ window.KKUM_HWPX_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\
     return "";
   }
 
+  // 마지막으로 서버와 맞춘 상태(3-way 병합의 기준)를 브라우저에도 남겨 둔다.
+  var BASE_KEY = "kkum-planner.base.v1";
+
   var Cloud = {
     DEFAULT: DEFAULT_CLOUD,
     config: null,
     isDefault: false,
     dirty: false,
+    base: null,              // 마지막으로 서버에서 받아왔거나 서버에 저장을 마친 자료
+    serverUpdatedAt: "",     // 위 기준 자료의 서버 updated_at
     lastRemote: null,
     lastError: "",
     lastErrorCode: "",
     timer: null,
-    busy: false,
+    busy: false,             // pull 진행 중
+    pushing: false,          // push 진행 중
+    pushAgain: false,        // push 중에 또 저장 요청이 들어옴
+    retryMax: 5,
+    _pushTimer: null,
 
     init: function () {
       var cfg = null, off = false;
@@ -4498,6 +4604,7 @@ window.KKUM_HWPX_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\
       this.config = cfg;
       this.isDefault = !!(cfg && cfg.url === DEFAULT_CLOUD.url && cfg.key === DEFAULT_CLOUD.key);
       if (this.config) {
+        this.loadBase();
         this.pull(true);
         this.startPolling();
       }
@@ -4521,6 +4628,8 @@ window.KKUM_HWPX_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\
       } catch (e) { /* ignore */ }
       this.lastError = "";
       this.lastErrorCode = "";
+      this.clearBase();     // 다른 DB의 기준 자료는 쓰지 않는다
+      this.dirty = false;
       this.startPolling();
       return this.pull(false);
     },
@@ -4531,6 +4640,7 @@ window.KKUM_HWPX_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\
       this.isDefault = false;
       this.lastError = "";
       this.lastErrorCode = "";
+      this.clearBase();
       try {
         localStorage.removeItem(CLOUD_KEY);
         localStorage.setItem(CLOUD_OFF_KEY, "1");
@@ -4545,78 +4655,229 @@ window.KKUM_HWPX_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\
       this.timer = setInterval(function () { self.pull(false); }, 12000);
     },
     stopPolling: function () { if (this.timer) { clearInterval(this.timer); this.timer = null; } },
-    markDirty: function () {
-      var self = this;
-      if (!this.config) return;
-      this.dirty = true;
-      clearTimeout(this._t);
-      this._t = setTimeout(function () { self.push(); }, 900);
+
+    // ---------------------------------------------------------- 기준 스냅샷
+    loadBase: function () {
+      try {
+        var raw = localStorage.getItem(BASE_KEY);
+        if (!raw) return;
+        var s = JSON.parse(raw);
+        if (!s || !s.data || !Array.isArray(s.data.items)) return;
+        if (!this.config || s.url !== this.config.url) return;   // 다른 DB의 기준은 버린다
+        this.base = s.data;
+        this.serverUpdatedAt = s.updatedAt || "";
+      } catch (e) { /* ignore */ }
     },
+    saveBase: function (data, stamp) {
+      this.base = clone(data);
+      this.serverUpdatedAt = stamp || "";
+      try {
+        localStorage.setItem(BASE_KEY, JSON.stringify({
+          url: this.config ? this.config.url : "",
+          updatedAt: this.serverUpdatedAt,
+          data: this.base
+        }));
+      } catch (e) { /* 저장 공간 부족 등 — 메모리 기준으로만 계속 */ }
+    },
+    clearBase: function () {
+      this.base = null;
+      this.serverUpdatedAt = "";
+      try { localStorage.removeItem(BASE_KEY); } catch (e) { /* ignore */ }
+    },
+    hasPendingChanges: function () {
+      if (!this.base) return false;
+      return !sameJSON(Store.data, this.base);
+    },
+
+    // ---------------------------------------------------------- 서버 읽기/쓰기
+    fetchRemote: function () {
+      return fetch(this.endpoint("planner_docs?id=eq." + DOC_ID + "&select=data,updated_at"), {
+        headers: this.headers(),
+        cache: "no-store"
+      }).then(function (r) {
+        if (!r.ok) return r.text().then(function (t) {
+          var e = new Error(t || ("HTTP " + r.status));
+          e.status = r.status;
+          throw e;
+        });
+        return r.json();
+      }).then(function (rows) {
+        return (Array.isArray(rows) && rows.length) ? rows[0] : null;
+      });
+    },
+    request: function (method, path, body) {
+      var opt = {
+        method: method,
+        headers: Object.assign(this.headers(), { Prefer: "return=representation" }),
+        cache: "no-store"
+      };
+      if (body !== undefined) opt.body = JSON.stringify(body);
+      return fetch(this.endpoint(path), opt).then(function (r) {
+        if (!r.ok) return r.text().then(function (t) {
+          var e = new Error(t || ("HTTP " + r.status));
+          e.status = r.status;
+          throw e;
+        });
+        if (r.status === 204) return [];
+        return r.json().catch(function () { return []; });
+      });
+    },
+    writeLocal: function (d) {
+      try { localStorage.setItem(DATA_KEY, JSON.stringify(d)); } catch (e) { /* ignore */ }
+    },
+    /** 서버 자료를 그대로 이 브라우저의 자료로 삼는다 (기준도 함께 갱신) */
+    adopt: function (remote, stamp) {
+      var d = normalizeData(clone(remote));
+      Store.data = d;
+      Store.lastSavedAt = new Date();
+      this.writeLocal(d);
+      this.saveBase(d, stamp);
+      this.dirty = false;
+      this.lastRemote = stamp;
+      Store.emit("remote");
+    },
+    reportError: function (err) {
+      var msg = String(err && err.message ? err.message : err).slice(0, 300);
+      this.lastError = msg;
+      this.lastErrorCode = errorCode(msg);
+      Store.emit("cloud");
+    },
+
+    // ---------------------------------------------------------- 자동 맞추기(pull)
     pull: function (initial) {
       var self = this;
-      if (!this.config || this.busy) return Promise.resolve();
+      if (!this.config || this.busy || this.pushing) return Promise.resolve();
       this.busy = true;
-      var url = this.endpoint("planner_docs?id=eq." + DOC_ID + "&select=data,updated_at");
-      return fetch(url, { headers: this.headers() })
-        .then(function (r) {
-          if (!r.ok) return r.text().then(function (t) { throw new Error(t || ("HTTP " + r.status)); });
-          return r.json();
-        })
-        .then(function (rows) {
-          self.lastError = "";
-          self.lastErrorCode = "";
-          if (!Array.isArray(rows) || !rows.length) {
-            // 표는 있으나 자료가 없음 → 현재 자료를 올린다
-            self.dirty = true;
-            self.push();
-            return;
-          }
-          var row = rows[0];
-          var stamp = row.updated_at || "";
-          if (initial || (!self.dirty && stamp && stamp !== self.lastRemote)) {
-            if (row.data && Array.isArray(row.data.items)) {
-              var incoming = JSON.stringify(row.data);
-              if (incoming !== JSON.stringify(Store.data)) {
-                Store.data = row.data;
-                Store.normalize();
-                try { localStorage.setItem(DATA_KEY, incoming); } catch (e) { /* ignore */ }
-                Store.emit("remote");
-              }
-            }
-            self.lastRemote = stamp;
-          } else if (!self.lastRemote) {
-            self.lastRemote = stamp;
-          }
-        })
-        .catch(function (err) {
-          var msg = String(err && err.message ? err.message : err).slice(0, 300);
-          self.lastError = msg;
-          self.lastErrorCode = errorCode(msg);
-          Store.emit("cloud");
-        })
-        .then(function () { self.busy = false; });
+      return this.fetchRemote().then(function (row) {
+        if (!row) {
+          // 표는 있으나 이 문서가 없음 → 지금 자료를 새로 올린다
+          self.busy = false;
+          self.dirty = true;
+          return self.push();
+        }
+        var remote = row.data, stamp = row.updated_at || "";
+        if (!remote || !Array.isArray(remote.items)) { self.busy = false; return; }
+        self.lastError = "";
+        self.lastErrorCode = "";
+
+        var pending = self.hasPendingChanges();
+        if (!self.base || !pending) {
+          // 처음 맞추는 경우이거나, 이 브라우저에 아직 못 올린 변경이 없을 때 → 서버 자료를 따른다
+          if (!sameJSON(remote, Store.data)) self.adopt(remote, stamp);
+          else { self.saveBase(normalizeData(clone(remote)), stamp); self.dirty = false; }
+          self.busy = false;
+          return;
+        }
+        // 내가 입력한 변경 + 다른 선생님의 변경 → 항목별로 합친 뒤 저장
+        var merged = normalizeData(mergeData(self.base, Store.data, remote));
+        self.saveBase(remote, stamp);     // 기준은 방금 받은 서버 상태
+        self.dirty = true;
+        if (!sameJSON(merged, Store.data)) {
+          Store.data = merged;
+          self.writeLocal(merged);
+          Store.emit("remote");
+        }
+        self.busy = false;
+        self.schedulePush(150);
+      }).catch(function (err) {
+        self.busy = false;
+        self.reportError(err);
+      });
     },
+    schedulePush: function (ms) {
+      var self = this;
+      clearTimeout(this._pushTimer);
+      this._pushTimer = setTimeout(function () { self.push(); }, ms == null ? 900 : ms);
+    },
+    markDirty: function () {
+      if (!this.config) return;
+      this.dirty = true;
+      this.schedulePush(900);
+    },
+
+    // ---------------------------------------------------------- 저장(push)
+    // 1) 서버 최신 자료를 읽어 2) 항목별로 합치고 3) updated_at이 그대로일 때만 PATCH
+    //    그 사이 누가 먼저 저장해 0건이 바뀌면 다시 읽어 재병합 (최대 5회)
     push: function () {
       var self = this;
       if (!this.config) return Promise.resolve();
-      var body = [{ id: DOC_ID, data: Store.data, updated_at: new Date().toISOString() }];
-      return fetch(this.endpoint("planner_docs?on_conflict=id"), {
-        method: "POST",
-        headers: Object.assign(this.headers(), { Prefer: "resolution=merge-duplicates,return=minimal" }),
-        body: JSON.stringify(body)
-      }).then(function (r) {
-        if (!r.ok) return r.text().then(function (t) { throw new Error(t || ("HTTP " + r.status)); });
-        self.dirty = false;
-        self.lastRemote = body[0].updated_at;
-        self.lastError = "";
-        self.lastErrorCode = "";
-        Store.emit("cloud");
-      }).catch(function (err) {
-        var msg = String(err && err.message ? err.message : err).slice(0, 300);
-        self.lastError = msg;
-        self.lastErrorCode = errorCode(msg);
-        Store.emit("cloud");
+      if (this.pushing) { this.pushAgain = true; return Promise.resolve(); }
+      this.pushing = true;
+      this.pushAgain = false;
+      var attempt = 0;
+
+      function insert() {
+        var data = normalizeData(clone(Store.data));
+        var now = new Date().toISOString();
+        return self.request("POST", "planner_docs", [{ id: DOC_ID, data: data, updated_at: now }])
+          .then(function (rows) {
+            if (!Array.isArray(rows) || !rows.length) throw new Error("저장 결과를 받지 못했습니다");
+            return self.finish(data, rows[0].updated_at || now, null);
+          }, function (err) {
+            // 같은 순간에 다른 사람이 먼저 만들었을 수 있다 → 다시 읽어 병합
+            if (err && (err.status === 400 || err.status === 409) && attempt < self.retryMax) return step();
+            throw err;
+          });
+      }
+
+      function step() {
+        attempt++;
+        return self.fetchRemote().then(function (row) {
+          if (!row) return insert();
+          var remote = row.data, stamp = row.updated_at || "";
+          if (!remote || !Array.isArray(remote.items)) throw new Error("서버 자료 형식 오류");
+          if (!self.base) {
+            // 기준이 없으면 서버 자료를 기준으로 삼는다 (처음 동기화)
+            self.adopt(remote, stamp);
+            self.pushing = false;
+            return;
+          }
+          var localAtPush = clone(Store.data);
+          var merged = normalizeData(mergeData(self.base, localAtPush, remote));
+          var now = new Date().toISOString();
+          return self.request("PATCH",
+            "planner_docs?id=eq." + DOC_ID + "&updated_at=eq." + encodeURIComponent(stamp),
+            { data: merged, updated_at: now }
+          ).then(function (rows) {
+            if (!Array.isArray(rows) || !rows.length) {
+              // 그 몇 밀리초 사이에 다른 선생님이 먼저 저장함 → 최신 자료로 다시 병합
+              if (attempt < self.retryMax) return step();
+              throw new Error("동시 편집 충돌이 계속되어 저장하지 못했습니다");
+            }
+            return self.finish(merged, rows[0].updated_at || now, localAtPush);
+          });
+        });
+      }
+
+      return step().catch(function (err) {
+        self.pushing = false;
+        self.dirty = true;
+        self.reportError(err);
+        self.schedulePush(5000);   // 잠시 뒤 자동으로 다시 시도
       });
+    },
+    /** 저장 성공: 서버에 올라간 자료를 기준으로 삼고, 저장 중에 더 입력한 내용은 위에 얹는다 */
+    finish: function (savedData, stamp, localAtPush) {
+      var saved = normalizeData(clone(savedData));
+      var local = normalizeData(clone(Store.data));
+      var d = saved;
+      if (localAtPush && !sameJSON(local, localAtPush)) {
+        d = normalizeData(mergeData(localAtPush, local, saved));
+      }
+      Store.data = d;
+      Store.lastSavedAt = new Date();
+      this.writeLocal(d);
+      this.saveBase(saved, stamp);
+      var again = this.pushAgain;
+      this.pushAgain = false;
+      this.pushing = false;
+      if (sameJSON(d, saved)) this.dirty = false;
+      this.lastError = "";
+      this.lastErrorCode = "";
+      Store.emit("saved");
+      Store.emit("cloud");
+      if (!sameJSON(d, saved)) this.schedulePush(200);
+      else if (again) this.schedulePush(50);
     }
   };
 
@@ -4635,6 +4896,7 @@ window.KKUM_HWPX_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\
     esc: esc, bulletText: bulletText, weeksOf: weeksOf, uid: uid, clone: clone,
     cmpItems: cmpItems, sortByDate: sortByDate,
     seedData: seedData, emptyData: emptyData,
+    mergeData: mergeData, normalizeData: normalizeData, sameJSON: sameJSON,
     Store: Store, Cloud: Cloud, loadUI: loadUI, saveUI: saveUI
   };
 })(window);
