@@ -2,7 +2,7 @@
 
 한 번 입력하면 **네 가지 양식**이 자동으로 만들어지고, 각 양식을 **한글(.hwpx)** 파일로 내려받아 한컴오피스에서 바로 편집할 수 있는 웹앱입니다. 로그인 없이 링크만 열면 됩니다.
 
-- 주소: https://mksjlamelia.github.io/songdo-kkum-planner/
+- 주소: https://mksjlamelia.github.io/songdodream-planner/
 - 저장: 기본은 브라우저(localStorage) 자동 저장 + JSON 백업/복원
 - 공유: 설정(⚙)에서 Supabase 주소·anon 키를 넣으면 여러 선생님이 같은 자료를 함께 사용
 
@@ -84,7 +84,7 @@ gh api -X POST repos/mksjlamelia/songdo-kkum-planner/pages \
   -f 'source[branch]=main' -f 'source[path]=/'
 ```
 
-주소는 `https://mksjlamelia.github.io/songdo-kkum-planner/` 입니다.
+주소는 `https://mksjlamelia.github.io/songdodream-planner/` 입니다.
 
 ## 배포 없이 쓰기 (한 파일 버전)
 
