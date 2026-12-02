@@ -54,10 +54,17 @@ create table if not exists planner_docs (
   updated_at timestamptz default now()
 );
 alter table planner_docs enable row level security;
+drop policy if exists "planner read"   on planner_docs;
+drop policy if exists "planner write"  on planner_docs;
+drop policy if exists "planner update" on planner_docs;
 create policy "planner read"   on planner_docs for select using (true);
 create policy "planner write"  on planner_docs for insert with check (true);
 create policy "planner update" on planner_docs for update using (true);
+grant usage on schema public to anon;
+grant select, insert, update on table public.planner_docs to anon;
 ```
+
+> `grant ... to anon` 두 줄이 빠지면 `permission denied for table planner_docs`(42501) 오류가 납니다. 로그인 없이 공개 키로 접속하는 앱이라 anon 역할 권한이 꼭 필요합니다.
 
 3. 다른 프로젝트를 쓰려면 Project Settings → API Keys에서 **Project URL**과 **Publishable key**(`sb_publishable_...`) 또는 legacy **anon public**(`eyJ...`)을 복사해 앱의 ⚙ 설정에 넣고 **연결하기**를 누릅니다.
 4. 주소를 미리 넣어 배포하려면 `?supabaseUrl=...&supabaseAnonKey=...` 를 붙여 접속하면 그 설정이 브라우저에 저장됩니다.
