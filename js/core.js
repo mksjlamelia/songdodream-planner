@@ -332,49 +332,89 @@
   }
 
   // ------------------------------------------------------------ Supabase(공용 DB)
+  // 원내 공용 DB — 따로 설정하지 않아도 링크만 열면 이 주소로 자동 연결됩니다.
+  var DEFAULT_CLOUD = {
+    url: "https://ibojuciymxbubquqglqx.supabase.co",
+    key: "sb_publishable_f-_Mm6hsip8nSykyptkP0Q_jNvBsB3T"
+  };
+  // 설정에서 '연결 해제'를 누른 브라우저는 기본 DB로 다시 붙지 않도록 기억한다.
+  var CLOUD_OFF_KEY = "kkum-planner.cloud.off.v1";
+
   var Cloud = {
+    DEFAULT: DEFAULT_CLOUD,
     config: null,
+    isDefault: false,
     dirty: false,
     lastRemote: null,
     lastError: "",
+    lastErrorCode: "",
     timer: null,
     busy: false,
 
     init: function () {
-      var cfg = null;
+      var cfg = null, off = false;
       try { cfg = JSON.parse(localStorage.getItem(CLOUD_KEY) || "null"); } catch (e) { cfg = null; }
+      try { off = localStorage.getItem(CLOUD_OFF_KEY) === "1"; } catch (e) { /* ignore */ }
+      if (cfg && (!cfg.url || !cfg.key)) cfg = null;
+
       var q = new URLSearchParams(location.search);
       var url = q.get("supabaseUrl") || q.get("sb_url");
       var key = q.get("supabaseAnonKey") || q.get("sb_anon_key") || q.get("sb_key");
       if (url && key) {
         cfg = { url: url.replace(/\/$/, ""), key: key };
+        off = false;
+        try {
+          localStorage.setItem(CLOUD_KEY, JSON.stringify(cfg));
+          localStorage.removeItem(CLOUD_OFF_KEY);
+        } catch (e) { /* ignore */ }
+      }
+
+      // 저장된 설정도, 주소 파라미터도 없으면 기본 공용 DB를 쓴다 (연결 해제한 브라우저는 제외)
+      if (!cfg && !off) {
+        cfg = { url: DEFAULT_CLOUD.url, key: DEFAULT_CLOUD.key };
         try { localStorage.setItem(CLOUD_KEY, JSON.stringify(cfg)); } catch (e) { /* ignore */ }
       }
-      if (cfg && cfg.url && cfg.key) {
-        this.config = cfg;
+
+      this.config = cfg;
+      this.isDefault = !!(cfg && cfg.url === DEFAULT_CLOUD.url && cfg.key === DEFAULT_CLOUD.key);
+      if (this.config) {
         this.pull(true);
         this.startPolling();
       }
+      Store.emit("cloud");
     },
     endpoint: function (path) { return this.config.url + "/rest/v1/" + path; },
     headers: function () {
-      return {
-        apikey: this.config.key,
-        Authorization: "Bearer " + this.config.key,
-        "Content-Type": "application/json"
-      };
+      var h = { "Content-Type": "application/json" };
+      if (!this.config || !this.config.key) return h;
+      h.apikey = this.config.key;
+      // sb_publishable_ 로 시작하는 새 공개 키는 apikey 헤더만으로 인증된다.
+      if (this.config.key.indexOf("sb_publishable_") !== 0) h.Authorization = "Bearer " + this.config.key;
+      return h;
     },
     setConfig: function (url, key) {
       this.config = { url: (url || "").replace(/\/$/, ""), key: key || "" };
-      try { localStorage.setItem(CLOUD_KEY, JSON.stringify(this.config)); } catch (e) { /* ignore */ }
+      this.isDefault = !!(this.config.url === DEFAULT_CLOUD.url && this.config.key === DEFAULT_CLOUD.key);
+      try {
+        localStorage.setItem(CLOUD_KEY, JSON.stringify(this.config));
+        localStorage.removeItem(CLOUD_OFF_KEY);
+      } catch (e) { /* ignore */ }
       this.lastError = "";
+      this.lastErrorCode = "";
       this.startPolling();
       return this.pull(false);
     },
+    // 기본 공용 DB로 (다시) 연결
+    useDefault: function () { return this.setConfig(DEFAULT_CLOUD.url, DEFAULT_CLOUD.key); },
     clearConfig: function () {
       this.config = null;
+      this.isDefault = false;
       this.lastError = "";
-      try { localStorage.removeItem(CLOUD_KEY); } catch (e) { /* ignore */ }
+      this.lastErrorCode = "";
+      try {
+        localStorage.removeItem(CLOUD_KEY);
+        localStorage.setItem(CLOUD_OFF_KEY, "1");
+      } catch (e) { /* ignore */ }
       this.stopPolling();
       Store.emit("cloud");
     },
@@ -404,6 +444,7 @@
         })
         .then(function (rows) {
           self.lastError = "";
+          self.lastErrorCode = "";
           if (!Array.isArray(rows) || !rows.length) {
             // 표는 있으나 자료가 없음 → 현재 자료를 올린다
             self.dirty = true;
@@ -428,7 +469,10 @@
           }
         })
         .catch(function (err) {
-          self.lastError = String(err && err.message ? err.message : err).slice(0, 300);
+          var msg = String(err && err.message ? err.message : err).slice(0, 300);
+          self.lastError = msg;
+          self.lastErrorCode = /PGRST205|Could not find the table/i.test(msg) ? "NO_TABLE"
+            : (/api key|JWT|401|403/i.test(msg) ? "AUTH" : "");
           Store.emit("cloud");
         })
         .then(function () { self.busy = false; });
@@ -446,9 +490,13 @@
         self.dirty = false;
         self.lastRemote = body[0].updated_at;
         self.lastError = "";
+        self.lastErrorCode = "";
         Store.emit("cloud");
       }).catch(function (err) {
-        self.lastError = String(err && err.message ? err.message : err).slice(0, 300);
+        var msg = String(err && err.message ? err.message : err).slice(0, 300);
+        self.lastError = msg;
+        self.lastErrorCode = /PGRST205|Could not find the table/i.test(msg) ? "NO_TABLE"
+          : (/api key|JWT|401|403/i.test(msg) ? "AUTH" : "");
         Store.emit("cloud");
       });
     }

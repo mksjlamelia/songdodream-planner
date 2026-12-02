@@ -90,11 +90,16 @@
     if (!c.config) {
       el.textContent = "공용 DB 연결 안 됨";
       el.style.color = "";
+    } else if (c.lastErrorCode === "NO_TABLE") {
+      el.textContent = "공용 DB 표 없음 · 설정 확인";
+      el.style.color = "#a1382a";
     } else if (c.lastError) {
       el.textContent = "공용 DB 오류 · 설정 확인";
       el.style.color = "#a1382a";
     } else {
-      el.textContent = "공용 DB 공유 중 · " + (c.config.url || "").replace(/^https?:\/\//, "").split(".")[0];
+      el.textContent = c.isDefault
+        ? "공용 DB 공유 중 · 원내 공용"
+        : "공용 DB 공유 중 · " + (c.config.url || "").replace(/^https?:\/\//, "").split(".")[0];
       el.style.color = "#2f6b4f";
     }
   }
@@ -317,22 +322,30 @@
     var c = K.Cloud;
     var cfg = c.config || { url: "", key: "" };
     var connected = !!c.config;
-    var status = connected
-      ? (c.lastError
-        ? '<div class="status-line err">연결됨 · 마지막 오류: ' + K.esc(c.lastError) + "</div>"
-        : '<div class="status-line ok">공용 DB에 연결되어 있습니다. 다른 기기와 같은 자료를 함께 씁니다.</div>')
-      : '<div class="status-line">지금은 이 브라우저에만 저장됩니다. 아래에 Supabase 주소와 anon 키를 넣으면 여러 선생님이 함께 쓸 수 있습니다.</div>';
+    var status;
+    if (!connected) {
+      status = '<div class="status-line">지금은 이 브라우저에만 저장됩니다. 아래 <b>기본 공용 DB로 연결</b>을 누르면 다른 선생님과 자료를 함께 씁니다.</div>';
+    } else if (c.lastErrorCode === "NO_TABLE") {
+      status = '<div class="status-line err">연결은 되었지만 표(planner_docs)가 아직 없습니다. Supabase SQL Editor에서 아래 SQL을 한 번 실행해 주세요.</div>';
+    } else if (c.lastError) {
+      status = '<div class="status-line err">연결됨 · 마지막 오류: ' + K.esc(c.lastError) + "</div>";
+    } else {
+      status = '<div class="status-line ok">공용 DB에 연결되어 있습니다. 다른 선생님과 같은 자료를 함께 씁니다.'
+        + (c.isDefault ? " (원내 기본 DB)" : "") + "</div>";
+    }
 
     openModal('<div class="modal" role="dialog" aria-modal="true" aria-label="설정">'
       + '<div class="modal-head"><h3>설정</h3><button class="icon-btn x" data-act="close" aria-label="닫기">×</button></div>'
       + '<div class="modal-body">'
       + "<h4 style='font-size:14px'>공용 DB (Supabase)</h4>"
-      + '<p style="margin-top:6px">여러 선생님이 같은 자료를 보려면 Supabase 프로젝트를 만들고 아래 SQL로 표를 만든 뒤, 주소와 anon 키를 넣어 주세요.</p>'
+      + '<p style="margin-top:6px">원내 공용 DB가 기본으로 들어 있어, 링크만 열면 자동으로 연결되어 여러 선생님이 같은 자료를 함께 씁니다. 다른 DB를 쓰려면 아래에 주소와 키를 넣으세요.</p>'
       + '<pre class="sql">create table if not exists planner_docs (\n  id text primary key,\n  data jsonb not null,\n  updated_at timestamptz default now()\n);\nalter table planner_docs enable row level security;\ncreate policy "planner read" on planner_docs for select using (true);\ncreate policy "planner write" on planner_docs for insert with check (true);\ncreate policy "planner update" on planner_docs for update using (true);</pre>'
       + '<div class="field"><label>Project URL</label><input type="url" id="sbUrl" placeholder="https://xxxxxxxx.supabase.co" value="' + K.esc(cfg.url || "") + '"></div>'
       + '<div class="field"><label>anon public key</label><input type="password" id="sbKey" placeholder="eyJhbGciOi..." value="' + K.esc(cfg.key || "") + '"></div>'
-      + '<div style="display:flex;gap:8px;margin-bottom:10px"><button class="btn btn-primary btn-sm" data-act="connect">연결하기</button>'
-      + (connected ? '<button class="btn btn-sm" data-act="disconnect">연결 해제</button>' : "")
+      + '<div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" data-act="connect">연결하기</button>'
+      + (connected
+        ? '<button class="btn btn-sm" data-act="disconnect">연결 해제</button>'
+        : '<button class="btn btn-sm" data-act="connect-default">기본 공용 DB로 연결</button>')
       + "</div>" + status
       + '<div class="settings-section"><h4>자료 백업 / 복원</h4>'
       + '<p>JSON 파일로 내려받아 두면 다른 기기에서 그대로 불러올 수 있습니다.</p>'
@@ -408,6 +421,14 @@
       if (!/^https?:\/\//.test(url) || !key) { toast("주소와 anon 키를 확인해 주세요", true); return; }
       toast("공용 DB에 연결하는 중…");
       K.Cloud.setConfig(url, key).then(function () {
+        closeModal(); render();
+        setTimeout(openSettings, 600);
+      });
+      return;
+    }
+    if (act === "connect-default") {
+      toast("공용 DB에 연결하는 중…");
+      K.Cloud.useDefault().then(function () {
         closeModal(); render();
         setTimeout(openSettings, 600);
       });

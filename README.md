@@ -3,8 +3,8 @@
 한 번 입력하면 **네 가지 양식**이 자동으로 만들어지고, 각 양식을 **한글(.hwpx)** 파일로 내려받아 한컴오피스에서 바로 편집할 수 있는 웹앱입니다. 로그인 없이 링크만 열면 됩니다.
 
 - 주소: https://mksjlamelia.github.io/songdodream-planner/
-- 저장: 기본은 브라우저(localStorage) 자동 저장 + JSON 백업/복원
-- 공유: 설정(⚙)에서 Supabase 주소·anon 키를 넣으면 여러 선생님이 같은 자료를 함께 사용
+- 저장: 브라우저(localStorage) 자동 저장 + JSON 백업/복원
+- 공유: **원내 공용 DB(Supabase)가 기본으로 연결**되어 있어, 링크만 열면 로그인·설정 없이 여러 선생님이 같은 자료를 함께 사용
 
 ## 네 가지 양식
 
@@ -33,7 +33,18 @@
 
 ## 공용 DB(Supabase) 연결
 
-1. https://supabase.com 에서 새 프로젝트를 만듭니다.
+### 기본값 (원내 공용 DB)
+
+앱에는 원내 공용 DB 설정이 기본으로 들어 있습니다(`js/core.js`의 `DEFAULT_CLOUD`).
+
+- 링크만 열면 자동으로 연결되어, 12초마다 다른 선생님의 입력과 맞춰집니다.
+- 화면 아래 상태줄에 **공용 DB 공유 중 · 원내 공용** 이라고 나오면 정상입니다.
+- 설정(⚙)에서 **연결 해제**를 누른 브라우저는 기본 DB로 다시 붙지 않고 이 브라우저에만 저장됩니다. 다시 쓰려면 **기본 공용 DB로 연결**을 누르세요.
+- **공용 DB 표 없음 · 설정 확인** 이라고 나오면 아래 SQL을 아직 실행하지 않은 것입니다.
+
+### 표 만들기 (처음 한 번만)
+
+1. https://supabase.com 에서 프로젝트를 엽니다.
 2. SQL Editor에서 아래를 실행합니다.
 
 ```sql
@@ -48,10 +59,10 @@ create policy "planner write"  on planner_docs for insert with check (true);
 create policy "planner update" on planner_docs for update using (true);
 ```
 
-3. Project Settings → API에서 **Project URL**과 **anon public key**를 복사해 앱의 ⚙ 설정에 넣고 **연결하기**를 누릅니다.
-4. 이후에는 12초마다 자동으로 맞춰집니다. 주소를 미리 넣어 배포하려면 `?supabaseUrl=...&supabaseAnonKey=...` 를 붙여 접속하면 그 설정이 브라우저에 저장됩니다.
+3. 다른 프로젝트를 쓰려면 Project Settings → API Keys에서 **Project URL**과 **Publishable key**(`sb_publishable_...`) 또는 legacy **anon public**(`eyJ...`)을 복사해 앱의 ⚙ 설정에 넣고 **연결하기**를 누릅니다.
+4. 주소를 미리 넣어 배포하려면 `?supabaseUrl=...&supabaseAnonKey=...` 를 붙여 접속하면 그 설정이 브라우저에 저장됩니다.
 
-> 주의: anon 키를 아는 사람은 누구나 이 자료를 읽고 고칠 수 있습니다. 주소를 아는 사람만 접근하도록 쓰거나, 필요하면 Supabase Auth·RLS 정책을 추가하세요.
+> 참고: 키(`sb_publishable_...`)는 공개용 키라 브라우저 코드에 넣어도 되지만, 주소와 키를 아는 사람은 누구나 이 자료를 읽고 고칠 수 있습니다(표 정책이 공개 읽기·쓰기). 주소를 아는 사람만 접근하도록 쓰거나, 필요하면 Supabase Auth·RLS 정책을 추가하세요.
 
 ## 처음 들어 있는 자료
 
