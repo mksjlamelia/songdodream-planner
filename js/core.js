@@ -327,6 +327,44 @@
     return out;
   }
 
+  // ------------------------------------------------------------ 전월 계획 → 이번 달 평가
+  // 직전 달의 '당월 계획' 항목을 이번 달 '전월 평가'로 옮겨 담는다.
+  // ID를 carry_<원래ID>_to_<달> 로 정해 두어, 두 선생님이 동시에 같은 달을 열어도
+  // 같은 ID로 합쳐져서 한 건만 남는다 (mergeData의 항목 병합과 그대로 맞물림).
+  function evalDedupeKey(it) {
+    return (it.dept || "") + "|" + String(it.title || "").trim() + "|" + (it.start || "");
+  }
+  function carryOverEval(d, ym) {
+    d = d || Store.data;
+    var prev = prevYm(ym);
+    var source = (d.items || []).filter(function (it) { return it.month === prev && it.period === "plan"; });
+    if (!source.length) return 0;
+    var haveId = {}, haveKey = {};
+    (d.items || []).forEach(function (it) {
+      if (it.month !== ym || it.period !== "eval") return;
+      haveId[it.id] = 1;
+      haveKey[evalDedupeKey(it)] = 1;
+    });
+    var added = 0;
+    source.forEach(function (src) {
+      var id = "carry_" + src.id + "_to_" + ym;
+      if (haveId[id]) return;                       // 이미 넘어간 항목
+      if (haveKey[evalDedupeKey(src)]) return;        // 손으로 적어 둔 평가가 있으면 그대로 둔다
+      var copy = {
+        id: id, month: ym, dept: src.dept || "gyomu", kind: src.kind || "event", period: "eval",
+        start: src.start || null, end: src.end || src.start || null, undated: !!src.undated,
+        time: src.time || "", place: src.place || "", title: src.title || "",
+        target: src.target || "", owner: src.owner || "", cal: false,
+        carriedFrom: src.id
+      };
+      d.items.push(copy);
+      haveId[id] = 1;
+      haveKey[evalDedupeKey(copy)] = 1;
+      added++;
+    });
+    return added;
+  }
+
   var Store = {
     data: seedData(),
     listeners: [],
@@ -394,6 +432,14 @@
       this.save();
       this.emit("items");
       return item;
+    },
+    /** 이 달의 전월 평가가 비었으면 직전 달 계획으로 채운다 (이미 채웠거나 지운 항목은 건드리지 않음) */
+    ensureEval: function (ym, force) {
+      var meta = this.month(ym);
+      if (!force && meta.carryDone) return 0;
+      var n = carryOverEval(this.data, ym);
+      if (n > 0) { meta.carryDone = true; this.save(); }
+      return n;
     },
     remove: function (id) {
       this.data.items = this.data.items.filter(function (x) { return x.id !== id; });
@@ -790,6 +836,7 @@
     cmpItems: cmpItems, sortByDate: sortByDate,
     seedData: seedData, emptyData: emptyData,
     mergeData: mergeData, normalizeData: normalizeData, sameJSON: sameJSON,
+    carryOverEval: carryOverEval,
     Store: Store, Cloud: Cloud, loadUI: loadUI, saveUI: saveUI
   };
 })(window);

@@ -46,6 +46,9 @@
   // ------------------------------------------------------------ 렌더
   function render() {
     if (S.data.months.indexOf(state.month) < 0) S.month(state.month);
+    // 이 달을 처음 열면 직전 달 계획을 전월 평가로 채워 둔다 (두 번 다시 안 채움)
+    var carried = S.ensureEval(state.month);
+    if (carried > 0) toast(K.monthLabel(K.prevYm(state.month)) + " 계획 " + carried + "건을 전월 평가로 불러왔습니다");
     var root = $("#viewRoot");
     var html = "";
     if (state.tab === "dept") html = V.dept(state.month);
@@ -76,7 +79,8 @@
   function renderTools() {
     var tools = $("#viewTools");
     var monthName = state.month.replace("-", "") + "_" + K.monthLabel(state.month).replace(/ /g, "");
-    var btn = '<button class="btn btn-sm" data-act="hwpx">한글(.hwpx) 다운로드</button>'
+    var btn = (state.tab === "dept" ? '<button class="btn btn-sm" data-act="carry" title="직전 달 당월 계획을 이 달 전월 평가로 다시 불러옵니다">전월 계획 불러오기</button>' : "")
+      + '<button class="btn btn-sm" data-act="hwpx">한글(.hwpx) 다운로드</button>'
       + '<button class="btn btn-sm" data-act="print">인쇄 / PDF</button>';
     tools.innerHTML = btn;
   }
@@ -416,6 +420,14 @@
         S.remove(hidden.value);
         closeModal(); render(); toast("삭제했습니다");
       }
+      return;
+    }
+    if (act === "carry") {
+      var added = S.ensureEval(state.month, true);
+      render();
+      toast(added > 0
+        ? K.monthLabel(K.prevYm(state.month)) + " 계획 " + added + "건을 전월 평가로 불러왔습니다"
+        : "새로 불러올 전월 계획이 없습니다");
       return;
     }
     if (act === "print") { window.print(); return; }
