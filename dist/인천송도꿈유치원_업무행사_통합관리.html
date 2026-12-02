@@ -5799,11 +5799,11 @@ window.KKUM_HWPX_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\
       return;
     }
     if (t.dataset.pick) {
-      state.month = t.dataset.pick; S.month(state.month); saveUI(); closeModal(); render();
+      state.month = t.dataset.pick; S.month(state.month); S.save(); saveUI(); closeModal(); render();
       return;
     }
     if (t.dataset.newmonth) {
-      state.month = t.dataset.newmonth; S.month(state.month); saveUI(); closeModal(); render();
+      state.month = t.dataset.newmonth; S.month(state.month); S.saveNow(); saveUI(); closeModal(); render();
       toast(K.monthLabel(state.month) + "을(를) 추가했습니다");
       return;
     }
@@ -5971,11 +5971,11 @@ window.KKUM_HWPX_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\
   };
   $("#prevMonth").onclick = function () {
     state.month = K.prevYm(state.month);
-    S.month(state.month); saveUI(); render();
+    S.month(state.month); S.save(); saveUI(); render();
   };
   $("#nextMonth").onclick = function () {
     state.month = K.nextYm(state.month);
-    S.month(state.month); saveUI(); render();
+    S.month(state.month); S.save(); saveUI(); render();
   };
   $("#addItem").onclick = function () { openItem(null); };
   $("#openList").onclick = openList;
