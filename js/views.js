@@ -28,6 +28,10 @@
     return out;
   }
 
+  function dot(t) {
+    return /^[*▶★①②③④⑤]/.test(t) ? t : "· " + t;
+  }
+
   function summaryChips(ym) {
     var plan = K.Store.itemsFor(ym, "plan");
     var evalItems = K.Store.itemsFor(ym, "eval");
@@ -166,7 +170,7 @@
       });
       var evHtml = its.length
         ? its.map(function (it) {
-          return '<span class="ev" data-edit="' + it.id + '">· ' + K.esc(K.dispTitle(it))
+          return '<span class="ev" data-edit="' + it.id + '">' + K.esc(dot(K.dispTitle(it)))
             + (K.shortSpan(it) ? " " + K.shortSpan(it) : "") + "</span>";
         }).join("")
         : "";
@@ -223,7 +227,7 @@
         });
         its.sort(function (a, b) { return (a.time || "99") < (b.time || "99") ? -1 : 1; });
         return '<td class="cell">' + (its.length ? its.map(function (it) {
-          return '<span class="ev" data-edit="' + it.id + '">· ' + K.esc(K.dispTitle(it)) + "</span>";
+          return '<span class="ev" data-edit="' + it.id + '">' + K.esc(dot(K.dispTitle(it))) + "</span>";
         }).join("") : '<span class="none">-</span>') + "</td>";
       }).join("");
       return "<tr><th>" + K.esc(row.name) + "</th>" + cells + "</tr>";
