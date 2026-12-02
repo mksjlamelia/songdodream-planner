@@ -4,6 +4,9 @@
   var K = global.KKUM, V = global.KKUM_VIEWS;
   var S = K.Store;
 
+  // 이 브라우저에 저장해 둔 자료를 먼저 불러온다
+  S.load();
+
   var ui = K.loadUI();
   var state = {
     tab: ui.tab || "dept",
